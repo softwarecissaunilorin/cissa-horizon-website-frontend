@@ -92,72 +92,72 @@ export default function AttemptResultClient({ result }: AttemptResultClientProps
             : "Needs Practice";
 
   return (
-    <main className="min-h-screen pt-24 pb-20 md:pt-32">
-      <div className="container mx-auto max-w-6xl px-4 space-y-8">
+    <main className="min-h-screen pt-22 pb-16 sm:pt-26 md:pt-32">
+      <div className="container mx-auto max-w-6xl px-4 space-y-6 sm:space-y-8">
         {/* Result Hero */}
-        <section className="rounded-3xl border border-primary/25 bg-gradient-to-br from-base-200/85 via-base-200/55 to-primary/15 p-6 sm:p-10 shadow-[0_0_44px_-14px_rgba(99,102,241,0.3)] backdrop-blur-md space-y-6">
-          <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+        <section className="rounded-3xl border border-base-300/80 bg-gradient-to-br from-base-100 via-base-200/60 to-primary/10 p-5 sm:p-8 md:p-10 shadow-xs space-y-5 sm:space-y-6">
+          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div className="space-y-2">
               <span className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3.5 py-1 text-xs font-bold text-primary">
                 <Award className="h-3.5 w-3.5" />
                 {result.mode === "exam" ? "Timed Exam Recorded" : "Practice Session Complete"}
               </span>
-              <h1 className="text-3xl font-bold tracking-tight text-base-content sm:text-4xl">
+              <h1 className="text-2xl font-bold tracking-tight text-base-content sm:text-4xl">
                 {result.courseCode} — {result.courseTitle}
               </h1>
-              <p className="text-sm text-base-content/70">
+              <p className="text-xs sm:text-sm text-base-content/70">
                 {result.studentName} ({result.matricNo}) • {result.department} {result.level}L
               </p>
             </div>
 
-            <div className="flex items-center gap-4 rounded-3xl border border-base-300 bg-base-100 px-6 py-4 shadow-xs">
+            <div className="flex items-center justify-center gap-4 rounded-3xl border border-base-300 bg-base-100 px-6 py-4 shadow-xs self-start md:self-auto">
               <div className="text-center">
-                <div className="text-4xl font-extrabold text-primary">{score}%</div>
+                <div className="text-3xl sm:text-4xl font-extrabold text-primary">{score}%</div>
                 <div className="text-xs font-semibold text-base-content/65">{grade}</div>
               </div>
             </div>
           </div>
 
-          <div className="grid gap-3 sm:grid-cols-3">
-            <div className="rounded-2xl border border-base-300 bg-base-100 p-4">
-              <div className="text-xs font-semibold text-base-content/60">Earned Marks</div>
-              <div className="mt-1 text-2xl font-bold text-base-content">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+            <div className="rounded-2xl border border-base-300 bg-base-100 p-3.5 sm:p-4">
+              <div className="text-[11px] sm:text-xs font-semibold text-base-content/60">Earned Marks</div>
+              <div className="mt-1 text-xl sm:text-2xl font-bold text-base-content">
                 {displayMarks} / {result.questionCount}
               </div>
             </div>
 
-            <div className="rounded-2xl border border-base-300 bg-base-100 p-4">
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-base-content/60">
+            <div className="rounded-2xl border border-base-300 bg-base-100 p-3.5 sm:p-4">
+              <div className="flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold text-base-content/60">
                 <Clock className="h-3.5 w-3.5" />
                 <span>Completion Time</span>
               </div>
-              <div className="mt-1 text-2xl font-bold text-base-content">
+              <div className="mt-1 text-xl sm:text-2xl font-bold text-base-content">
                 {formatTimeShort(result.elapsedSeconds ?? 0)}
               </div>
             </div>
 
-            <div className="rounded-2xl border border-base-300 bg-base-100 p-4">
-              <div className="text-xs font-semibold text-base-content/60">Standing</div>
-              <div className="mt-1 text-2xl font-bold text-success">{grade}</div>
+            <div className="col-span-2 sm:col-span-1 rounded-2xl border border-base-300 bg-base-100 p-3.5 sm:p-4">
+              <div className="text-[11px] sm:text-xs font-semibold text-base-content/60">Standing</div>
+              <div className="mt-1 text-xl sm:text-2xl font-bold text-emerald-700">{grade}</div>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
             <Link
               href={`/cbt/courses/${courseSlug}`}
-              className="btn btn-primary rounded-full px-6"
+              className="btn btn-primary rounded-full px-6 min-h-11"
             >
               <RotateCcw className="h-4 w-4" />
               <span>Take Another {result.courseCode} Set</span>
             </Link>
             <Link
               href="/cbt/records"
-              className="btn btn-outline rounded-full px-6"
+              className="btn btn-outline rounded-full px-6 min-h-11"
             >
               <ClipboardList className="h-4 w-4 text-primary" />
               <span>View My Records</span>
             </Link>
-            <Link href="/cbt" className="btn btn-ghost rounded-full">
+            <Link href="/cbt" className="btn btn-ghost rounded-full min-h-11">
               All Courses
             </Link>
           </div>
@@ -235,7 +235,7 @@ export default function AttemptResultClient({ result }: AttemptResultClientProps
                 return (
                   <article
                     key={q.id}
-                    className="rounded-3xl border border-base-300/80 bg-base-100 p-6 shadow-xs space-y-4"
+                    className="rounded-3xl border border-base-300/80 bg-base-100 p-4 sm:p-6 shadow-xs space-y-4"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex flex-wrap items-center gap-2">

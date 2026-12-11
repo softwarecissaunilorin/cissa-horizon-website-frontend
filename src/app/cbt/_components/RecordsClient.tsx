@@ -96,16 +96,16 @@ export default function RecordsClient() {
   };
 
   return (
-    <main className="min-h-screen pt-24 pb-20 md:pt-32">
-      <div className="container mx-auto max-w-6xl px-4 space-y-8">
+    <main className="min-h-screen pt-22 pb-16 sm:pt-26 md:pt-32">
+      <div className="container mx-auto max-w-6xl px-4 space-y-6 sm:space-y-8">
         {/* Header & Lookup */}
-        <section className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+        <section className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="space-y-2">
             <span className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3.5 py-1 text-xs font-semibold text-primary">
               <ClipboardList className="h-3.5 w-3.5" />
               Saved Student Records
             </span>
-            <h1 className="text-3xl font-bold tracking-tight text-base-content sm:text-5xl">
+            <h1 className="text-2xl font-bold tracking-tight text-base-content sm:text-4xl md:text-5xl">
               My CBT Records
             </h1>
             <p className="text-sm sm:text-base text-base-content/70 max-w-2xl">
@@ -114,18 +114,18 @@ export default function RecordsClient() {
             </p>
           </div>
 
-          <form onSubmit={handleLookup} className="flex items-center gap-2">
-            <label className="input input-bordered flex items-center gap-2">
-              <Search className="h-4 w-4 opacity-60" />
+          <form onSubmit={handleLookup} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full md:w-auto">
+            <label className="input input-bordered flex h-11 items-center gap-2 bg-base-100 w-full sm:w-56">
+              <Search className="h-4 w-4 opacity-60 shrink-0" />
               <input
                 type="text"
                 placeholder="Matric No. (e.g. 22/52HA014)"
-                className="uppercase w-44 sm:w-56"
+                className="uppercase w-full text-base sm:text-sm"
                 value={matricInput}
                 onChange={(e) => setMatricInput(e.target.value)}
               />
             </label>
-            <button type="submit" className="btn btn-primary rounded-full px-5">
+            <button type="submit" className="btn btn-primary rounded-full px-5 min-h-11 w-full sm:w-auto">
               Load Records
             </button>
           </form>
@@ -157,17 +157,17 @@ export default function RecordsClient() {
         ) : data ? (
           <>
             {/* Student Summary & Stats */}
-            <section className="rounded-3xl border border-base-300/80 bg-base-200/35 p-6 space-y-5">
-              <div className="flex flex-wrap items-center justify-between gap-4">
+            <section className="rounded-3xl border border-base-300/80 bg-base-200/45 p-4 sm:p-6 space-y-4 sm:space-y-5">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+                  <div className="flex h-11 w-11 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">
                     <UserCircle2 className="h-6 w-6" />
                   </div>
-                  <div>
-                    <h2 className="text-xl font-bold text-base-content">
+                  <div className="min-w-0">
+                    <h2 className="text-lg sm:text-xl font-bold text-base-content truncate">
                       {data.student?.studentName ?? activeMatric}
                     </h2>
-                    <p className="text-xs font-mono text-base-content/65">
+                    <p className="text-xs font-mono text-base-content/65 truncate">
                       {activeMatric}
                       {data.student
                         ? ` • ${data.student.department} • ${data.student.level} Level`
@@ -176,134 +176,204 @@ export default function RecordsClient() {
                   </div>
                 </div>
 
-                <Link href="/cbt" className="btn btn-primary btn-sm rounded-full px-5">
+                <Link href="/cbt" className="btn btn-primary btn-sm min-h-10 rounded-full px-5 w-full sm:w-auto">
                   <span>Start New CBT</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
 
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                <div className="rounded-2xl border border-base-300 bg-base-100 p-4">
-                  <div className="text-xs font-semibold text-base-content/60">Total Attempts</div>
-                  <div className="mt-1 text-2xl font-bold text-base-content">
+              <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+                <div className="rounded-2xl border border-base-300 bg-base-100 p-3.5 sm:p-4">
+                  <div className="text-[11px] sm:text-xs font-semibold text-base-content/60">Total Attempts</div>
+                  <div className="mt-1 text-xl sm:text-2xl font-bold text-base-content">
                     {data.stats.totalAttempts}
                   </div>
                 </div>
-                <div className="rounded-2xl border border-base-300 bg-base-100 p-4">
-                  <div className="text-xs font-semibold text-base-content/60">
+                <div className="rounded-2xl border border-base-300 bg-base-100 p-3.5 sm:p-4">
+                  <div className="text-[11px] sm:text-xs font-semibold text-base-content/60">
                     Courses Attempted
                   </div>
-                  <div className="mt-1 text-2xl font-bold text-base-content">
+                  <div className="mt-1 text-xl sm:text-2xl font-bold text-base-content">
                     {data.stats.coursesAttempted}
                   </div>
                 </div>
-                <div className="rounded-2xl border border-base-300 bg-base-100 p-4">
-                  <div className="text-xs font-semibold text-base-content/60">Average Score</div>
-                  <div className="mt-1 text-2xl font-bold text-primary">
+                <div className="rounded-2xl border border-base-300 bg-base-100 p-3.5 sm:p-4">
+                  <div className="text-[11px] sm:text-xs font-semibold text-base-content/60">Average Score</div>
+                  <div className="mt-1 text-xl sm:text-2xl font-bold text-primary">
                     {data.stats.averageScore !== null ? `${data.stats.averageScore}%` : "—"}
                   </div>
                 </div>
-                <div className="rounded-2xl border border-base-300 bg-base-100 p-4">
-                  <div className="text-xs font-semibold text-base-content/60">Best Score</div>
-                  <div className="mt-1 text-2xl font-bold text-success">
+                <div className="rounded-2xl border border-base-300 bg-base-100 p-3.5 sm:p-4">
+                  <div className="text-[11px] sm:text-xs font-semibold text-base-content/60">Best Score</div>
+                  <div className="mt-1 text-xl sm:text-2xl font-bold text-emerald-700">
                     {data.stats.bestScore !== null ? `${data.stats.bestScore}%` : "—"}
                   </div>
                 </div>
               </div>
             </section>
 
-            {/* Attempt History Table */}
+            {/* Attempt History: Cards on Mobile, Table on Desktop */}
             <section className="overflow-hidden rounded-3xl border border-base-300/80 bg-base-100 shadow-xs">
               {data.attempts.length === 0 ? (
-                <div className="p-12 text-center space-y-3">
+                <div className="p-8 sm:p-12 text-center space-y-3">
                   <p className="text-sm text-base-content/65">
                     No CBT attempts recorded yet for{" "}
                     <span className="font-mono font-semibold">{activeMatric}</span>.
                   </p>
-                  <Link href="/cbt" className="btn btn-primary btn-sm rounded-full px-5">
+                  <Link href="/cbt" className="btn btn-primary btn-sm min-h-10 rounded-full px-5">
                     Take Your First Course CBT
                   </Link>
                 </div>
               ) : (
-                <div className="overflow-x-auto">
-                  <table className="table">
-                    <thead>
-                      <tr className="bg-base-200/60 text-xs uppercase tracking-wider text-base-content/70">
-                        <th>Course</th>
-                        <th>Mode</th>
-                        <th>Score</th>
-                        <th>Questions</th>
-                        <th>Duration</th>
-                        <th>Date</th>
-                        <th className="text-right">Action</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {data.attempts.map((a) => {
-                        const isDone = a.submittedAt !== null;
-                        const dateStr = new Date(a.submittedAt ?? a.startedAt).toLocaleString();
-                        return (
-                          <tr key={a.id} className="hover:bg-base-200/40">
-                            <td>
-                              <div className="font-bold text-base-content">{a.courseCode}</div>
-                              <div className="text-xs text-base-content/60 max-w-[220px] truncate">
+                <>
+                  {/* Mobile Cards */}
+                  <div className="divide-y divide-base-200 md:hidden">
+                    {data.attempts.map((a) => {
+                      const isDone = a.submittedAt !== null;
+                      const dateStr = new Date(a.submittedAt ?? a.startedAt).toLocaleString();
+                      return (
+                        <div key={a.id} className="p-4 space-y-3">
+                          <div className="flex items-start justify-between gap-2">
+                            <div className="min-w-0">
+                              <div className="font-bold text-base text-base-content">{a.courseCode}</div>
+                              <div className="text-xs text-base-content/65 line-clamp-1">
                                 {a.courseTitle}
                               </div>
-                            </td>
-                            <td>
-                              <span
-                                className={`rounded-full px-2.5 py-0.5 text-[0.7rem] font-semibold capitalize ${
-                                  a.mode === "exam"
-                                    ? "bg-primary/10 text-primary"
-                                    : "bg-accent/15 text-accent"
-                                }`}
-                              >
-                                {a.mode}
-                              </span>
-                            </td>
-                            <td>
+                            </div>
+                            <span
+                              className={`shrink-0 rounded-full px-2.5 py-0.5 text-[0.7rem] font-semibold capitalize ${
+                                a.mode === "exam"
+                                  ? "bg-primary/10 text-primary"
+                                  : "bg-accent/15 text-teal-800"
+                              }`}
+                            >
+                              {a.mode}
+                            </span>
+                          </div>
+
+                          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                            <div>
                               {isDone ? (
                                 <span className="font-bold text-primary">
                                   {a.scorePercent}% ({a.correctCount}/{a.questionCount})
                                 </span>
                               ) : (
-                                <span className="inline-flex items-center gap-1 text-xs font-semibold text-warning">
+                                <span className="inline-flex items-center gap-1 font-semibold text-amber-700">
                                   <Clock className="h-3.5 w-3.5" /> In progress
                                 </span>
                               )}
-                            </td>
-                            <td className="text-xs">{a.questionCount} Qs</td>
-                            <td className="text-xs font-mono">
-                              {a.elapsedSeconds !== null ? formatTimeShort(a.elapsedSeconds) : "—"}
-                            </td>
-                            <td className="text-xs text-base-content/65 whitespace-nowrap">
-                              {dateStr}
-                            </td>
-                            <td className="text-right">
-                              {isDone ? (
-                                <Link
-                                  href={`/cbt/attempt/${a.id}/result`}
-                                  className="btn btn-ghost btn-xs rounded-full text-primary font-semibold"
+                            </div>
+                            <div className="text-base-content/65 font-mono">
+                              {a.questionCount} Qs • {a.elapsedSeconds !== null ? formatTimeShort(a.elapsedSeconds) : "—"}
+                            </div>
+                          </div>
+
+                          <div className="flex items-center justify-between gap-2 pt-1">
+                            <span className="text-[11px] text-base-content/55 truncate">{dateStr}</span>
+                            {isDone ? (
+                              <Link
+                                href={`/cbt/attempt/${a.id}/result`}
+                                className="btn btn-outline btn-xs min-h-8 rounded-full px-3.5 text-primary border-primary/30 font-semibold shrink-0"
+                              >
+                                <CheckCircle2 className="h-3.5 w-3.5" />
+                                <span>Review</span>
+                              </Link>
+                            ) : (
+                              <Link
+                                href={`/cbt/attempt/${a.id}`}
+                                className="btn btn-primary btn-xs min-h-8 rounded-full px-3.5 font-semibold shrink-0"
+                              >
+                                <PlayCircle className="h-3.5 w-3.5" />
+                                <span>Resume</span>
+                              </Link>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  {/* Desktop Table */}
+                  <div className="hidden md:block overflow-x-auto">
+                    <table className="table">
+                      <thead>
+                        <tr className="bg-base-200/60 text-xs uppercase tracking-wider text-base-content/70">
+                          <th>Course</th>
+                          <th>Mode</th>
+                          <th>Score</th>
+                          <th>Questions</th>
+                          <th>Duration</th>
+                          <th>Date</th>
+                          <th className="text-right">Action</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {data.attempts.map((a) => {
+                          const isDone = a.submittedAt !== null;
+                          const dateStr = new Date(a.submittedAt ?? a.startedAt).toLocaleString();
+                          return (
+                            <tr key={a.id} className="hover:bg-base-200/40">
+                              <td>
+                                <div className="font-bold text-base-content">{a.courseCode}</div>
+                                <div className="text-xs text-base-content/60 max-w-[220px] truncate">
+                                  {a.courseTitle}
+                                </div>
+                              </td>
+                              <td>
+                                <span
+                                  className={`rounded-full px-2.5 py-0.5 text-[0.7rem] font-semibold capitalize ${
+                                    a.mode === "exam"
+                                      ? "bg-primary/10 text-primary"
+                                      : "bg-accent/15 text-teal-800"
+                                  }`}
                                 >
-                                  <CheckCircle2 className="h-3.5 w-3.5" />
-                                  <span>Review</span>
-                                </Link>
-                              ) : (
-                                <Link
-                                  href={`/cbt/attempt/${a.id}`}
-                                  className="btn btn-primary btn-xs rounded-full font-semibold"
-                                >
-                                  <PlayCircle className="h-3.5 w-3.5" />
-                                  <span>Resume</span>
-                                </Link>
-                              )}
-                            </td>
-                          </tr>
-                        );
-                      })}
-                    </tbody>
-                  </table>
-                </div>
+                                  {a.mode}
+                                </span>
+                              </td>
+                              <td>
+                                {isDone ? (
+                                  <span className="font-bold text-primary">
+                                    {a.scorePercent}% ({a.correctCount}/{a.questionCount})
+                                  </span>
+                                ) : (
+                                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-amber-700">
+                                    <Clock className="h-3.5 w-3.5" /> In progress
+                                  </span>
+                                )}
+                              </td>
+                              <td className="text-xs">{a.questionCount} Qs</td>
+                              <td className="text-xs font-mono">
+                                {a.elapsedSeconds !== null ? formatTimeShort(a.elapsedSeconds) : "—"}
+                              </td>
+                              <td className="text-xs text-base-content/65 whitespace-nowrap">
+                                {dateStr}
+                              </td>
+                              <td className="text-right">
+                                {isDone ? (
+                                  <Link
+                                    href={`/cbt/attempt/${a.id}/result`}
+                                    className="btn btn-ghost btn-xs rounded-full text-primary font-semibold"
+                                  >
+                                    <CheckCircle2 className="h-3.5 w-3.5" />
+                                    <span>Review</span>
+                                  </Link>
+                                ) : (
+                                  <Link
+                                    href={`/cbt/attempt/${a.id}`}
+                                    className="btn btn-primary btn-xs rounded-full font-semibold"
+                                  >
+                                    <PlayCircle className="h-3.5 w-3.5" />
+                                    <span>Resume</span>
+                                  </Link>
+                                )}
+                              </td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                </>
               )}
             </section>
           </>

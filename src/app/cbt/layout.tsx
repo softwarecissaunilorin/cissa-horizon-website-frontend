@@ -18,10 +18,7 @@ export default function CbtLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <div
-      data-theme="cissa-glow"
-      className="cbt-shell min-h-screen text-base-content flex flex-col"
-    >
+    <div className="min-h-screen bg-base-100 text-base-content flex flex-col">
       <Navbar />
       <div className="flex-1">{children}</div>
       <Footer />

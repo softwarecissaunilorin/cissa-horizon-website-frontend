@@ -13,8 +13,10 @@ import {
   Clock,
   Flag,
   GripVertical,
+  LayoutGrid,
   Send,
   Sparkles,
+  X,
   XCircle,
 } from "lucide-react";
 
@@ -36,11 +38,11 @@ interface ExamRunnerClientProps {
 const OPTION_LETTERS = ["A", "B", "C", "D"];
 
 const KIND_BADGE_STYLES: Record<QuestionKind, string> = {
-  mcq: "bg-primary/15 text-primary border border-primary/25",
-  fill_gap: "bg-secondary/15 text-secondary border border-secondary/25",
-  theory: "bg-accent/15 text-accent border border-accent/25",
-  application: "bg-info/15 text-info border border-info/25",
-  ordering: "bg-warning/15 text-warning border border-warning/25",
+  mcq: "bg-primary/10 text-primary border border-primary/20",
+  fill_gap: "bg-amber-500/15 text-amber-800 border border-amber-500/30",
+  theory: "bg-teal-500/15 text-teal-800 border border-teal-500/30",
+  application: "bg-sky-500/15 text-sky-800 border border-sky-500/30",
+  ordering: "bg-orange-500/15 text-orange-800 border border-orange-500/30",
 };
 
 function isAnswerProvided(val: StudentAnswerValue | undefined): boolean {
@@ -65,6 +67,7 @@ export default function ExamRunnerClient({ initialAttempt }: ExamRunnerClientPro
   });
   const [saveState, setSaveState] = useState<"saved" | "saving" | "error">("saved");
   const [confirmOpen, setConfirmOpen] = useState(false);
+  const [navigatorOpen, setNavigatorOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
   const submittedOnceRef = useRef(false);
@@ -285,25 +288,26 @@ export default function ExamRunnerClient({ initialAttempt }: ExamRunnerClientPro
 
   const isLowTime = initialAttempt.mode === "exam" && remainingSeconds <= 300;
   const isCriticalTime = initialAttempt.mode === "exam" && remainingSeconds <= 60;
+  const progressPercent = totalCount > 0 ? Math.round((answeredCount / totalCount) * 100) : 0;
 
   return (
-    <div className="min-h-screen pb-16">
+    <div className="min-h-screen pb-24 lg:pb-16">
       {/* Sticky Exam Top Bar */}
-      <header className="sticky top-0 z-30 border-b border-primary/20 bg-base-200/80 shadow-[0_6px_28px_rgba(0,0,0,0.45)] backdrop-blur-xl">
-        <div className="container mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3">
+      <header className="sticky top-0 z-30 border-b border-base-300 bg-base-100/95 shadow-xs backdrop-blur-xl">
+        <div className="container mx-auto flex max-w-7xl items-center justify-between gap-2 sm:gap-3 px-3 py-2.5 sm:px-4 sm:py-3">
           <div className="min-w-0">
-            <div className="flex items-center gap-2">
-              <span className="text-base sm:text-lg font-bold text-base-content">
+            <div className="flex items-center gap-1.5 sm:gap-2">
+              <span className="text-sm sm:text-lg font-bold text-base-content truncate">
                 {initialAttempt.courseCode}
               </span>
               <span
-                className={`rounded-full px-2.5 py-0.5 text-[0.68rem] font-bold uppercase ${
+                className={`rounded-full px-2 sm:px-2.5 py-0.5 text-[0.65rem] sm:text-[0.68rem] font-bold uppercase shrink-0 ${
                   isPractice
-                    ? "bg-accent/15 text-accent"
+                    ? "bg-teal-500/15 text-teal-800"
                     : "bg-primary/10 text-primary"
                 }`}
               >
-                {isPractice ? "Practice" : "Timed Exam"}
+                {isPractice ? "Practice" : "Exam"}
               </span>
               <span className="hidden sm:inline text-xs text-base-content/55">
                 {saveState === "saving"
@@ -313,27 +317,39 @@ export default function ExamRunnerClient({ initialAttempt }: ExamRunnerClientPro
                     : "Saved"}
               </span>
             </div>
-            <p className="truncate text-xs text-base-content/65">
+            <p className="truncate text-[11px] sm:text-xs text-base-content/65">
               {initialAttempt.studentName} ({initialAttempt.matricNo})
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
+            <button
+              type="button"
+              onClick={() => setNavigatorOpen(true)}
+              aria-label="Open question navigator"
+              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-base-300 bg-base-100 px-2.5 text-xs font-semibold text-base-content hover:bg-base-200 lg:hidden"
+            >
+              <LayoutGrid className="h-3.5 w-3.5 text-primary" />
+              <span>
+                {answeredCount}/{totalCount}
+              </span>
+            </button>
+
             {initialAttempt.mode === "exam" ? (
               <div
-                className={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 font-mono text-sm sm:text-base font-bold ${
+                className={`inline-flex h-9 sm:h-auto items-center gap-1.5 sm:gap-2 rounded-full border px-2.5 sm:px-4 py-1 sm:py-1.5 font-mono text-xs sm:text-base font-bold ${
                   isCriticalTime
                     ? "border-error bg-error/10 text-error animate-pulse"
                     : isLowTime
-                      ? "border-warning bg-warning/15 text-warning shadow-[0_0_16px_rgba(251,191,36,0.28)]"
+                      ? "border-amber-500 bg-amber-500/15 text-amber-900"
                       : "border-base-300 bg-base-200/70 text-base-content"
                 }`}
               >
-                <Clock className="h-4 w-4" />
+                <Clock className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                 <span>{formatDuration(remainingSeconds)}</span>
               </div>
             ) : (
-              <div className="inline-flex items-center gap-1.5 rounded-full border border-base-300 bg-base-200/60 px-3.5 py-1.5 text-xs font-semibold">
+              <div className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-base-300 bg-base-200/60 px-3.5 py-1.5 text-xs font-semibold">
                 <Sparkles className="h-3.5 w-3.5 text-primary" />
                 <span>Untimed Practice</span>
               </div>
@@ -343,34 +359,40 @@ export default function ExamRunnerClient({ initialAttempt }: ExamRunnerClientPro
               type="button"
               onClick={() => setConfirmOpen(true)}
               disabled={submitting}
-              className="btn btn-primary btn-sm sm:btn-md rounded-full px-5 font-semibold"
+              className="btn btn-primary btn-sm sm:btn-md h-9 min-h-9 sm:h-11 rounded-full px-3.5 sm:px-5 font-semibold"
             >
-              <Send className="h-4 w-4" />
+              <Send className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
               <span>{submitting ? "Grading..." : "Submit"}</span>
             </button>
           </div>
         </div>
+        <div className="h-1 w-full bg-base-200">
+          <div
+            className="h-full bg-primary transition-all duration-300"
+            style={{ width: `${progressPercent}%` }}
+          />
+        </div>
       </header>
 
-      <div className="container mx-auto max-w-7xl px-4 pt-6">
+      <div className="container mx-auto max-w-7xl px-3 sm:px-4 pt-4 sm:pt-6">
         <div className="grid gap-6 lg:grid-cols-12">
           {/* Question Card */}
           <section className="lg:col-span-8 space-y-5">
-            <div className="rounded-3xl border border-base-300/85 bg-base-200/65 p-6 sm:p-8 shadow-[0_12px_36px_-14px_rgba(99,102,241,0.25)] backdrop-blur-md space-y-6">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex flex-wrap items-center gap-2">
+            <div className="rounded-3xl border border-base-300/80 bg-base-100 p-4 sm:p-6 md:p-8 shadow-xs space-y-5 sm:space-y-6">
+              <div className="flex flex-wrap items-center justify-between gap-2.5">
+                <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                   <span className="rounded-full bg-primary/10 px-3 py-1 text-xs font-bold text-primary">
                     Question {currentIndex + 1} of {totalCount}
                   </span>
                   <span
-                    className={`rounded-full px-3 py-1 text-xs font-bold ${KIND_BADGE_STYLES[currentQuestion.kind]}`}
+                    className={`rounded-full px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-bold ${KIND_BADGE_STYLES[currentQuestion.kind]}`}
                   >
                     {QUESTION_KIND_LABELS[currentQuestion.kind]}
                   </span>
-                  <span className="rounded-full bg-base-200 px-3 py-1 text-xs font-medium text-base-content/75">
+                  <span className="rounded-full bg-base-200 px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-medium text-base-content/75">
                     {currentQuestion.topic}
                   </span>
-                  <span className="rounded-full bg-base-200 px-3 py-1 text-xs font-medium capitalize text-base-content/70">
+                  <span className="rounded-full bg-base-200 px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-medium capitalize text-base-content/70">
                     {currentQuestion.difficulty}
                   </span>
                 </div>
@@ -378,18 +400,18 @@ export default function ExamRunnerClient({ initialAttempt }: ExamRunnerClientPro
                 <button
                   type="button"
                   onClick={toggleFlag}
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-all ${
+                  className={`inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition-all ${
                     isFlagged
-                      ? "border-warning bg-warning/20 text-base-content"
+                      ? "border-amber-500 bg-amber-500/15 text-amber-900"
                       : "border-base-300 bg-base-100 text-base-content/70 hover:bg-base-200"
                   }`}
                 >
-                  <Flag className={`h-3.5 w-3.5 ${isFlagged ? "fill-warning text-warning" : ""}`} />
+                  <Flag className={`h-3.5 w-3.5 ${isFlagged ? "fill-amber-500 text-amber-600" : ""}`} />
                   <span>{isFlagged ? "Flagged" : "Flag"}</span>
                 </button>
               </div>
 
-              <h2 className="text-lg sm:text-xl font-semibold leading-relaxed text-base-content">
+              <h2 className="text-base sm:text-xl font-semibold leading-relaxed text-base-content">
                 {currentQuestion.stem}
               </h2>
 
@@ -419,7 +441,7 @@ export default function ExamRunnerClient({ initialAttempt }: ExamRunnerClientPro
                         key={idx}
                         type="button"
                         onClick={() => selectOption(idx)}
-                        className={`flex w-full items-center gap-3.5 rounded-2xl border p-4 text-left transition-all active:scale-[0.995] ${styleClass}`}
+                        className={`flex min-h-13 w-full items-center gap-3 sm:gap-3.5 rounded-2xl border p-3.5 sm:p-4 text-left transition-all active:scale-[0.995] ${styleClass}`}
                       >
                         <span
                           className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-xs font-bold ${
@@ -481,7 +503,7 @@ export default function ExamRunnerClient({ initialAttempt }: ExamRunnerClientPro
                             onClick={() => moveOrderItem(pos, pos - 1)}
                             disabled={pos === 0 || submitting}
                             aria-label="Move step up"
-                            className="btn btn-ghost btn-xs btn-square disabled:opacity-30"
+                            className="btn btn-ghost btn-sm btn-square h-9 w-9 disabled:opacity-30"
                           >
                             <ArrowUp className="h-4 w-4" />
                           </button>
@@ -490,7 +512,7 @@ export default function ExamRunnerClient({ initialAttempt }: ExamRunnerClientPro
                             onClick={() => moveOrderItem(pos, pos + 1)}
                             disabled={pos === currentOrderIndices.length - 1 || submitting}
                             aria-label="Move step down"
-                            className="btn btn-ghost btn-xs btn-square disabled:opacity-30"
+                            className="btn btn-ghost btn-sm btn-square h-9 w-9 disabled:opacity-30"
                           >
                             <ArrowDown className="h-4 w-4" />
                           </button>
@@ -544,7 +566,7 @@ export default function ExamRunnerClient({ initialAttempt }: ExamRunnerClientPro
                       currentQuestion.placeholder ??
                       "Write your definition, explanation, or list items clearly..."
                     }
-                    className="textarea textarea-bordered w-full rounded-2xl text-sm sm:text-base leading-relaxed focus:border-primary"
+                    className="textarea textarea-bordered w-full rounded-2xl text-base leading-relaxed focus:border-primary"
                   />
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-base-content/60">
                     <span>
@@ -579,7 +601,7 @@ export default function ExamRunnerClient({ initialAttempt }: ExamRunnerClientPro
                     value={typeof currentAnswer === "string" ? currentAnswer : ""}
                     onChange={(e) => updateAnswer(e.target.value)}
                     placeholder={currentQuestion.placeholder ?? "Enter your answer..."}
-                    className="input input-bordered w-full rounded-2xl font-mono text-sm sm:text-base h-12 focus:border-primary"
+                    className="input input-bordered w-full rounded-2xl font-mono text-base h-12 focus:border-primary"
                   />
                   {isPractice && hasAnsweredCurrent ? (
                     <div className="flex justify-end">
@@ -662,8 +684,8 @@ export default function ExamRunnerClient({ initialAttempt }: ExamRunnerClientPro
                 </div>
               ) : null}
 
-              {/* Navigation Footer */}
-              <div className="flex items-center justify-between border-t border-base-200 pt-4">
+              {/* Navigation Footer (Desktop / Tablet) */}
+              <div className="hidden lg:flex items-center justify-between border-t border-base-200 pt-4">
                 <button
                   type="button"
                   onClick={() => setCurrentIndex((i) => Math.max(0, i - 1))}
@@ -674,7 +696,7 @@ export default function ExamRunnerClient({ initialAttempt }: ExamRunnerClientPro
                   <span>Previous</span>
                 </button>
 
-                <span className="hidden sm:inline text-xs text-base-content/55">
+                <span className="text-xs text-base-content/55">
                   Keys: A–D to answer • ←/→ to navigate • F to flag
                 </span>
 
@@ -701,8 +723,8 @@ export default function ExamRunnerClient({ initialAttempt }: ExamRunnerClientPro
             </div>
           </section>
 
-          {/* Question Palette */}
-          <aside className="lg:col-span-4 space-y-4">
+          {/* Question Palette (Desktop Sidebar) */}
+          <aside className="hidden lg:block lg:col-span-4 space-y-4">
             <div className="rounded-3xl border border-base-300/80 bg-base-100 p-5 shadow-xs space-y-4">
               <div className="flex items-center justify-between">
                 <h3 className="text-sm font-bold uppercase tracking-wider text-base-content/75">
@@ -713,7 +735,7 @@ export default function ExamRunnerClient({ initialAttempt }: ExamRunnerClientPro
                 </span>
               </div>
 
-              <div className="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-2 max-h-[380px] overflow-y-auto pr-1">
+              <div className="grid grid-cols-5 gap-2 max-h-[380px] overflow-y-auto pr-1">
                 {initialAttempt.questions.map((q, idx) => {
                   const isCurrent = idx === currentIndex;
                   const isAns = isAnswerProvided(answers[String(q.id)]);
@@ -723,9 +745,9 @@ export default function ExamRunnerClient({ initialAttempt }: ExamRunnerClientPro
                   if (isCurrent) {
                     btnStyle = "border-primary bg-primary text-white ring-2 ring-primary/30";
                   } else if (isFlg) {
-                    btnStyle = "border-warning bg-warning/25 text-base-content font-bold";
+                    btnStyle = "border-amber-500 bg-amber-500/20 text-amber-900 font-bold";
                   } else if (isAns) {
-                    btnStyle = "border-success/40 bg-success/15 text-success font-bold";
+                    btnStyle = "border-emerald-500/40 bg-emerald-500/15 text-emerald-800 font-bold";
                   }
 
                   return (
@@ -746,10 +768,10 @@ export default function ExamRunnerClient({ initialAttempt }: ExamRunnerClientPro
                   <span className="h-3 w-3 rounded bg-primary" /> Current
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-3 w-3 rounded bg-success/30 border border-success/50" /> Answered
+                  <span className="h-3 w-3 rounded bg-emerald-500/25 border border-emerald-500/50" /> Answered
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-3 w-3 rounded bg-warning/40 border border-warning" /> Flagged (
+                  <span className="h-3 w-3 rounded bg-amber-500/30 border border-amber-500" /> Flagged (
                   {flagged.length})
                 </span>
                 <span className="inline-flex items-center gap-1.5">
@@ -762,12 +784,134 @@ export default function ExamRunnerClient({ initialAttempt }: ExamRunnerClientPro
         </div>
       </div>
 
+      {/* Mobile Sticky Bottom Navigation Bar */}
+      <div
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-base-300 bg-base-100/95 px-3 py-2.5 shadow-[0_-8px_24px_rgba(20,15,10,0.08)] backdrop-blur-xl lg:hidden"
+        style={{ paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 0.625rem)" }}
+      >
+        <div className="mx-auto flex max-w-xl items-center justify-between gap-2">
+          <button
+            type="button"
+            onClick={() => setCurrentIndex((i) => Math.max(0, i - 1))}
+            disabled={currentIndex === 0}
+            className="btn btn-outline min-h-11 rounded-full px-4 disabled:opacity-40"
+          >
+            <ChevronLeft className="h-4 w-4" />
+            <span>Prev</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setNavigatorOpen(true)}
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-base-300 bg-base-200/70 px-3.5 text-xs font-bold text-base-content active:scale-95"
+          >
+            <LayoutGrid className="h-3.5 w-3.5 text-primary" />
+            <span>
+              {currentIndex + 1} / {totalCount}
+            </span>
+          </button>
+
+          {currentIndex < totalCount - 1 ? (
+            <button
+              type="button"
+              onClick={() => setCurrentIndex((i) => Math.min(totalCount - 1, i + 1))}
+              className="btn btn-primary min-h-11 rounded-full px-5"
+            >
+              <span>Next</span>
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setConfirmOpen(true)}
+              className="btn btn-primary min-h-11 rounded-full px-5"
+            >
+              <span>Submit</span>
+              <Send className="h-4 w-4" />
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* Mobile Question Navigator Sheet */}
+      {navigatorOpen ? (
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 backdrop-blur-xs lg:hidden">
+          <div
+            className="w-full max-w-lg rounded-t-3xl border border-base-300 bg-base-100 p-5 shadow-2xl space-y-4 max-h-[82vh] flex flex-col"
+            style={{ paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 1.25rem)" }}
+          >
+            <div className="flex items-center justify-between gap-2">
+              <div>
+                <h3 className="text-base font-bold text-base-content">Question Navigator</h3>
+                <p className="text-xs text-base-content/65">
+                  {answeredCount} of {totalCount} answered • {flagged.length} flagged
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setNavigatorOpen(false)}
+                aria-label="Close navigator"
+                className="btn btn-circle btn-ghost btn-sm"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-5 gap-2 overflow-y-auto py-1">
+              {initialAttempt.questions.map((q, idx) => {
+                const isCurrent = idx === currentIndex;
+                const isAns = isAnswerProvided(answers[String(q.id)]);
+                const isFlg = flagged.includes(q.id);
+
+                let btnStyle = "border-base-300 bg-base-100 text-base-content/80";
+                if (isCurrent) {
+                  btnStyle = "border-primary bg-primary text-white ring-2 ring-primary/30";
+                } else if (isFlg) {
+                  btnStyle = "border-amber-500 bg-amber-500/20 text-amber-900 font-bold";
+                } else if (isAns) {
+                  btnStyle = "border-emerald-500/40 bg-emerald-500/15 text-emerald-800 font-bold";
+                }
+
+                return (
+                  <button
+                    key={q.id}
+                    type="button"
+                    onClick={() => {
+                      setCurrentIndex(idx);
+                      setNavigatorOpen(false);
+                    }}
+                    className={`flex h-11 items-center justify-center rounded-xl border text-sm font-semibold transition-all ${btnStyle}`}
+                  >
+                    {idx + 1}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="flex flex-wrap gap-3 border-t border-base-200 pt-3 text-xs text-base-content/70">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-3 w-3 rounded bg-primary" /> Current
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-3 w-3 rounded bg-emerald-500/25 border border-emerald-500/50" /> Answered
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-3 w-3 rounded bg-amber-500/30 border border-amber-500" /> Flagged
+              </span>
+            </div>
+          </div>
+        </div>
+      ) : null}
+
       {/* Submit Confirmation Modal */}
       {confirmOpen ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-md rounded-3xl border border-base-300 bg-base-100 p-6 shadow-2xl space-y-4">
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 p-0 sm:p-4 backdrop-blur-xs">
+          <div
+            className="w-full max-w-md rounded-t-3xl sm:rounded-3xl border border-base-300 bg-base-100 p-5 sm:p-6 shadow-2xl space-y-4"
+            style={{ paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 1.25rem)" }}
+          >
             <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">
                 <AlertTriangle className="h-5 w-5" />
               </div>
               <div>
@@ -780,7 +924,7 @@ export default function ExamRunnerClient({ initialAttempt }: ExamRunnerClientPro
 
             <div className="grid grid-cols-3 gap-2 rounded-2xl bg-base-200/60 p-3 text-center">
               <div>
-                <div className="text-lg font-bold text-success">{answeredCount}</div>
+                <div className="text-lg font-bold text-emerald-700">{answeredCount}</div>
                 <div className="text-[0.7rem] text-base-content/65">Answered</div>
               </div>
               <div>
@@ -788,16 +932,16 @@ export default function ExamRunnerClient({ initialAttempt }: ExamRunnerClientPro
                 <div className="text-[0.7rem] text-base-content/65">Unanswered</div>
               </div>
               <div>
-                <div className="text-lg font-bold text-warning">{flagged.length}</div>
+                <div className="text-lg font-bold text-amber-700">{flagged.length}</div>
                 <div className="text-[0.7rem] text-base-content/65">Flagged</div>
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-2 pt-2">
+            <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2 pt-2">
               <button
                 type="button"
                 onClick={() => setConfirmOpen(false)}
-                className="btn btn-ghost rounded-full"
+                className="btn btn-ghost rounded-full min-h-11"
               >
                 Keep Reviewing
               </button>
@@ -805,7 +949,7 @@ export default function ExamRunnerClient({ initialAttempt }: ExamRunnerClientPro
                 type="button"
                 onClick={() => void submitAttemptNow()}
                 disabled={submitting}
-                className="btn btn-primary rounded-full px-6"
+                className="btn btn-primary rounded-full px-6 min-h-11"
               >
                 {submitting ? "Submitting..." : "Confirm Submit"}
               </button>

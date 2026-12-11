@@ -141,12 +141,12 @@ export default function CourseLobbyClient({ course }: CourseLobbyClientProps) {
   };
 
   return (
-    <main className="min-h-screen pt-24 pb-20 md:pt-32">
-      <div className="container mx-auto max-w-6xl px-4 space-y-8">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+    <main className="min-h-screen pt-22 pb-16 sm:pt-26 md:pt-32">
+      <div className="container mx-auto max-w-6xl px-4 space-y-6 sm:space-y-8">
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
           <Link
             href="/cbt"
-            className="inline-flex items-center gap-2 rounded-full border border-base-300 bg-base-100 px-4 py-2 text-xs font-semibold text-base-content hover:bg-base-200 transition-colors"
+            className="inline-flex min-h-10 items-center gap-2 rounded-full border border-base-300 bg-base-100 px-4 py-2 text-xs font-semibold text-base-content hover:bg-base-200 transition-colors"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>All Courses</span>
@@ -154,7 +154,7 @@ export default function CourseLobbyClient({ course }: CourseLobbyClientProps) {
 
           <Link
             href="/cbt/records"
-            className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-2 text-xs font-semibold text-primary hover:bg-primary/15 transition-colors"
+            className="inline-flex min-h-10 items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-4 py-2 text-xs font-semibold text-primary hover:bg-primary/15 transition-colors"
           >
             <ClipboardList className="h-4 w-4" />
             <span>My Attempt Records</span>
@@ -162,10 +162,10 @@ export default function CourseLobbyClient({ course }: CourseLobbyClientProps) {
         </div>
 
         {/* Course Banner */}
-        <section className="rounded-3xl border border-base-300/80 bg-base-200/40 p-6 sm:p-8">
+        <section className="rounded-3xl border border-base-300/80 bg-base-200/45 p-5 sm:p-8">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div className="space-y-2">
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                 {course.departments.map((d) => (
                   <span
                     key={d}
@@ -181,19 +181,19 @@ export default function CourseLobbyClient({ course }: CourseLobbyClientProps) {
                   {course.semester === "all" ? "All Semesters" : `${course.semester} Semester`}
                 </span>
               </div>
-              <h1 className="text-3xl font-bold tracking-tight text-base-content sm:text-4xl">
+              <h1 className="text-2xl font-bold tracking-tight text-base-content sm:text-4xl">
                 {course.code} — {course.title}
               </h1>
             </div>
 
             <div className="grid grid-cols-2 gap-3 shrink-0">
-              <div className="rounded-2xl border border-base-300 bg-base-100 px-5 py-3 text-center">
+              <div className="rounded-2xl border border-base-300 bg-base-100 px-4 sm:px-5 py-3 text-center">
                 <div className="text-lg sm:text-xl font-bold text-primary">
                   {course.questionCount.toLocaleString()}
                 </div>
                 <div className="text-[0.7rem] font-medium text-base-content/60">Questions</div>
               </div>
-              <div className="rounded-2xl border border-base-300 bg-base-100 px-5 py-3 text-center">
+              <div className="rounded-2xl border border-base-300 bg-base-100 px-4 sm:px-5 py-3 text-center">
                 <div className="text-lg sm:text-xl font-bold text-base-content">
                   {course.topics.length}
                 </div>
@@ -207,7 +207,7 @@ export default function CourseLobbyClient({ course }: CourseLobbyClientProps) {
           {/* Left: Session Setup */}
           <form
             onSubmit={handleStart}
-            className="lg:col-span-7 rounded-3xl border border-base-300/80 bg-base-100 p-6 sm:p-8 shadow-xs space-y-6"
+            className="lg:col-span-7 rounded-3xl border border-base-300/80 bg-base-100 p-4 sm:p-6 md:p-8 shadow-xs space-y-5 sm:space-y-6"
           >
             <div>
               <h2 className="text-xl font-bold text-base-content">Configure CBT Session</h2>
@@ -269,7 +269,7 @@ export default function CourseLobbyClient({ course }: CourseLobbyClientProps) {
                     key={n}
                     type="button"
                     onClick={() => handleSelectCount(n)}
-                    className={`rounded-full px-4 py-1.5 text-sm font-semibold transition-all ${
+                    className={`min-h-10 rounded-full px-4 py-1.5 text-sm font-semibold transition-all ${
                       questionCount === n
                         ? "bg-primary text-white shadow-xs"
                         : "border border-base-300 bg-base-100 hover:bg-base-200"
@@ -282,7 +282,7 @@ export default function CourseLobbyClient({ course }: CourseLobbyClientProps) {
             </div>
 
             {/* Duration & Filters */}
-            <div className="grid gap-4 sm:grid-cols-3">
+            <div className="grid gap-3.5 sm:grid-cols-3">
               <div className="space-y-1.5">
                 <label className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-base-content/70">
                   <Clock className="h-3.5 w-3.5" />
@@ -295,7 +295,7 @@ export default function CourseLobbyClient({ course }: CourseLobbyClientProps) {
                   disabled={mode === "practice"}
                   value={durationMinutes}
                   onChange={(e) => setDurationMinutes(Math.max(5, Number(e.target.value) || 15))}
-                  className="input input-bordered w-full disabled:opacity-50"
+                  className="input input-bordered w-full h-11 text-base sm:text-sm disabled:opacity-50"
                 />
               </div>
 
@@ -305,7 +305,7 @@ export default function CourseLobbyClient({ course }: CourseLobbyClientProps) {
                   <span>Topic</span>
                 </label>
                 <select
-                  className="select select-bordered w-full"
+                  className="select select-bordered w-full h-11 text-base sm:text-sm"
                   value={topic}
                   onChange={(e) => setTopic(e.target.value)}
                 >
@@ -324,7 +324,7 @@ export default function CourseLobbyClient({ course }: CourseLobbyClientProps) {
                   <span>Difficulty</span>
                 </label>
                 <select
-                  className="select select-bordered w-full"
+                  className="select select-bordered w-full h-11 text-base sm:text-sm"
                   value={difficulty}
                   onChange={(e) => setDifficulty(e.target.value as Difficulty | "")}
                 >
@@ -342,12 +342,12 @@ export default function CourseLobbyClient({ course }: CourseLobbyClientProps) {
                 <span>Question Format</span>
               </label>
               {course.code.startsWith("GST") ? (
-                <div className="flex h-12 items-center rounded-xl border border-base-300 bg-base-200/40 px-4 text-sm font-medium text-base-content/80">
+                <div className="flex min-h-11 items-center rounded-xl border border-base-300 bg-base-200/40 px-4 py-2 text-xs sm:text-sm font-medium text-base-content/80">
                   Multiple Choice Only (Unilorin GST CBT Format — A–D Options)
                 </div>
               ) : (
                 <select
-                  className="select select-bordered w-full"
+                  className="select select-bordered w-full h-11 text-base sm:text-sm"
                   value={questionKind}
                   onChange={(e) => setQuestionKind(e.target.value as QuestionKind | "")}
                 >
@@ -362,7 +362,7 @@ export default function CourseLobbyClient({ course }: CourseLobbyClientProps) {
             </div>
 
             {/* Student Identity */}
-            <div className="rounded-2xl border border-base-300/80 bg-base-200/35 p-4 space-y-3">
+            <div className="rounded-2xl border border-base-300/80 bg-base-200/40 p-4 space-y-3">
               <div className="text-xs font-bold uppercase tracking-wider text-base-content/70">
                 Student Details (Saved to Your Record)
               </div>
@@ -370,19 +370,19 @@ export default function CourseLobbyClient({ course }: CourseLobbyClientProps) {
                 <input
                   type="text"
                   placeholder="Full Name (e.g. Amina Yusuf)"
-                  className="input input-bordered w-full bg-base-100"
+                  className="input input-bordered w-full h-11 bg-base-100 text-base sm:text-sm"
                   value={studentName}
                   onChange={(e) => setStudentName(e.target.value)}
                 />
                 <input
                   type="text"
                   placeholder="Matric No. (e.g. 22/52HA014)"
-                  className="input input-bordered w-full bg-base-100 uppercase"
+                  className="input input-bordered w-full h-11 bg-base-100 text-base sm:text-sm uppercase"
                   value={matricNo}
                   onChange={(e) => setMatricNo(e.target.value)}
                 />
                 <select
-                  className="select select-bordered w-full bg-base-100"
+                  className="select select-bordered w-full h-11 bg-base-100 text-base sm:text-sm"
                   value={department}
                   onChange={(e) => setDepartment(e.target.value as DepartmentType)}
                 >
@@ -393,7 +393,7 @@ export default function CourseLobbyClient({ course }: CourseLobbyClientProps) {
                   ))}
                 </select>
                 <select
-                  className="select select-bordered w-full bg-base-100"
+                  className="select select-bordered w-full h-11 bg-base-100 text-base sm:text-sm"
                   value={level}
                   onChange={(e) => setLevel(e.target.value as LevelType)}
                 >
