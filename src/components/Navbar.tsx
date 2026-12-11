@@ -9,6 +9,7 @@ import {
     BookOpen,
     CalendarDays,
     ChevronRight,
+    ClipboardCheck,
     Home,
     Info,
     Instagram,
@@ -28,6 +29,7 @@ const navLinks = [
     { label: "Events", href: "/events", icon: CalendarDays, description: "Upcoming & past faculty events" },
     { label: "News", href: "/news", icon: Newspaper, description: "Official announcements" },
     { label: "Resources", href: "/materials", icon: BookOpen, description: "Lecture notes & past questions" },
+    { label: "CBT", href: "/cbt", icon: ClipboardCheck, description: "Practice exams & student records" },
     { label: "Contact", href: "/contact", icon: MessageCircleMore, description: "Get in touch with executives" },
 ];
 
@@ -133,7 +135,8 @@ export default function Navbar() {
                                     (pathname === link.href ||
                                         ((link.href === "/news" ||
                                             link.href === "/events" ||
-                                            link.href === "/materials") &&
+                                            link.href === "/materials" ||
+                                            link.href === "/cbt") &&
                                             pathname.startsWith(link.href)));
 
                                 return (
@@ -252,7 +255,8 @@ export default function Navbar() {
                                         (pathname === link.href ||
                                             ((link.href === "/news" ||
                                                 link.href === "/events" ||
-                                                link.href === "/materials") &&
+                                                link.href === "/materials" ||
+                                                link.href === "/cbt") &&
                                                 pathname.startsWith(link.href)));
 
                                     return (

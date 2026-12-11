@@ -142,6 +142,11 @@ export default function Footer() {
                                 </Link>
                             </li>
                             <li>
+                                <Link className="text-white/70 hover:text-white transition-colors" href="/cbt">
+                                    CBT Portal
+                                </Link>
+                            </li>
+                            <li>
                                 <Link className="text-white/70 hover:text-white transition-colors" href="/contact">
                                     Contact Executives
                                 </Link>
