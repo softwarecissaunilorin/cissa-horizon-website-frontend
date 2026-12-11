@@ -14,7 +14,7 @@ import ProfileModal from "./ProfileModal";
 const navLinks = [
   { label: "Courses", href: "/cbt", icon: BookOpen },
   { label: "My Records", href: "/cbt/records", icon: ClipboardList },
-  { label: "Main Site", href: "/", icon: Home },
+  { label: "CISSA Home", href: "/", icon: Home },
 ];
 
 export default function Navbar() {
