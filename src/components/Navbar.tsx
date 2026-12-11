@@ -130,6 +130,7 @@ export default function Navbar() {
                         <ul className="flex items-center gap-1">
                             {navLinks.map((link) => {
                                 const Icon = link.icon;
+                                const isCbt = link.href === "/cbt";
                                 const isActive =
                                     hasMounted &&
                                     (pathname === link.href ||
@@ -143,10 +144,12 @@ export default function Navbar() {
                                     <li key={link.href}>
                                         <Link
                                             href={link.href}
-                                            className={`relative flex items-center rounded-full px-3.5 py-1.5 text-sm font-medium transition-all duration-200 ${
+                                            className={`group relative flex items-center rounded-full px-3.5 py-1.5 text-sm font-medium transition-all duration-200 ${
                                                 isActive
                                                     ? "bg-primary text-white shadow-xs"
-                                                    : "text-neutral-600 hover:text-neutral-950 hover:bg-black/5"
+                                                    : isCbt
+                                                        ? "border border-amber-600/35 bg-gradient-to-r from-amber-500/15 via-primary/10 to-amber-500/15 text-primary font-semibold shadow-[0_0_16px_rgba(217,119,6,0.22)] hover:border-amber-600/55 hover:from-amber-500/25 hover:to-primary/20 hover:shadow-[0_0_22px_rgba(217,119,6,0.38)]"
+                                                        : "text-neutral-600 hover:text-neutral-950 hover:bg-black/5"
                                             }`}
                                         >
                                             {Icon && (
@@ -154,11 +157,19 @@ export default function Navbar() {
                                                     className={`mr-1.5 h-4 w-4 transition-transform ${
                                                         isActive
                                                             ? "text-white"
-                                                            : "opacity-70 group-hover:scale-110"
+                                                            : isCbt
+                                                                ? "text-amber-700 group-hover:scale-110"
+                                                                : "opacity-70 group-hover:scale-110"
                                                     }`}
                                                 />
                                             )}
                                             <span>{link.label}</span>
+                                            {isCbt && !isActive && (
+                                                <span
+                                                    className="ml-1.5 h-1.5 w-1.5 rounded-full bg-amber-500 shadow-[0_0_6px_rgba(245,158,11,0.9)] animate-pulse"
+                                                    aria-hidden="true"
+                                                />
+                                            )}
                                         </Link>
                                     </li>
                                 );
@@ -250,6 +261,7 @@ export default function Navbar() {
                             <ul className="space-y-1.5">
                                 {navLinks.map((link) => {
                                     const Icon = link.icon;
+                                    const isCbt = link.href === "/cbt";
                                     const isActive =
                                         hasMounted &&
                                         (pathname === link.href ||
@@ -267,7 +279,9 @@ export default function Navbar() {
                                                 className={`group flex items-center justify-between rounded-2xl p-3 transition-all duration-200 ${
                                                     isActive
                                                         ? "bg-primary text-white shadow-md font-semibold"
-                                                        : "text-white/80 hover:bg-white/10 hover:text-white"
+                                                        : isCbt
+                                                            ? "border border-amber-400/35 bg-gradient-to-r from-amber-500/15 to-primary/20 text-amber-100 font-semibold shadow-[0_0_18px_rgba(245,158,11,0.2)] hover:bg-amber-500/25"
+                                                            : "text-white/80 hover:bg-white/10 hover:text-white"
                                                 }`}
                                             >
                                                 <div className="flex items-center gap-3.5">
@@ -275,20 +289,29 @@ export default function Navbar() {
                                                         className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors ${
                                                             isActive
                                                                 ? "bg-white/20 text-white"
-                                                                : "bg-white/5 text-amber-300 group-hover:bg-white/10"
+                                                                : isCbt
+                                                                    ? "bg-amber-400/20 text-amber-300 ring-1 ring-amber-400/30"
+                                                                    : "bg-white/5 text-amber-300 group-hover:bg-white/10"
                                                         }`}
                                                     >
                                                         <Icon className="h-5 w-5" />
                                                     </div>
                                                     <div className="text-left">
-                                                        <div className="text-base leading-tight">
-                                                            {link.label}
+                                                        <div className="text-base leading-tight flex items-center gap-2">
+                                                            <span>{link.label}</span>
+                                                            {isCbt && !isActive && (
+                                                                <span className="rounded-full bg-amber-400/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-300">
+                                                                    Portal
+                                                                </span>
+                                                            )}
                                                         </div>
                                                         <div
                                                             className={`text-xs ${
                                                                 isActive
                                                                     ? "text-white/80"
-                                                                    : "text-white/50"
+                                                                    : isCbt
+                                                                        ? "text-amber-200/75"
+                                                                        : "text-white/50"
                                                             }`}
                                                         >
                                                             {link.description}
@@ -300,7 +323,9 @@ export default function Navbar() {
                                                     className={`h-4 w-4 transition-transform group-hover:translate-x-0.5 ${
                                                         isActive
                                                             ? "text-white"
-                                                            : "text-white/30"
+                                                            : isCbt
+                                                                ? "text-amber-300"
+                                                                : "text-white/30"
                                                     }`}
                                                 />
                                             </Link>
