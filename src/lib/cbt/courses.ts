@@ -52,6 +52,7 @@ export const COURSE_CATALOG: CourseCatalogItem[] = [
   { code: "MTH 202", slug: "mth-202", title: "Elementary Differential Equations", departments: ["CSC"], level: "200", semester: "rain" },
   { code: "IFT 203", slug: "ift-203", title: "Web Technology (HTML, CSS & JavaScript)", departments: ["IFT"], level: "200", semester: "all" },
   { code: "IFT 205", slug: "ift-205", title: "Introduction to Information Technology", departments: ["IFT"], level: "200", semester: "all" },
+  { code: "MCM 201", slug: "mcm-201", title: "Group Communication", departments: ["MAC"], level: "200", semester: "harmattan" },
 ];
 
 export const COURSE_BY_CODE = new Map(

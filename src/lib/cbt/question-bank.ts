@@ -3,6 +3,7 @@ import {
   generateScopedComputing,
   generateScopedLis,
   generateScopedMathOrStats,
+  generateScopedMcm,
   generateScopedPhysics,
 } from "@/lib/cbt/course-generators";
 import {
@@ -1312,6 +1313,7 @@ function generateMcqPayload(
   }
   if (courseCode.startsWith("BIO")) return generateBiology(mcqIndex, rng);
   if (courseCode.startsWith("LIS")) return generateScopedLis(courseCode, mcqIndex, rng);
+  if (courseCode.startsWith("MCM")) return generateScopedMcm(courseCode, mcqIndex, rng);
   if (courseCode.startsWith("ENT")) return generateEnt(mcqIndex, rng);
   return generateGst(courseCode, mcqIndex, rng);
 }

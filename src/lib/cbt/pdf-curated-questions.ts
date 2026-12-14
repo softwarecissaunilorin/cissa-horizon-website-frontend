@@ -36831,5 +36831,657 @@ export const PDF_CURATED_QUESTIONS: Record<string, PdfQuestionSeed[]> = {
       "correctIndex": 1,
       "explanation": "Verified from Unilorin PHY 108 (PHY 192) Scanned Practical Physics II Past Questions."
     }
+  ],
+  "MCM 201": [
+    {
+      "topic": "Nature & Definition of Group Communication",
+      "difficulty": "easy",
+      "stem": "According to Tubbs (1995), group communication refers to interactions among how many individuals who share a common purpose and influence one another?",
+      "options": [
+        "Two or more individuals",
+        "Three or more individuals",
+        "At least ten individuals",
+        "Fifty or more individuals"
+      ],
+      "correctIndex": 1,
+      "explanation": "UIL-MCM 201 defines group communication as interactions among three or more individuals sharing a common purpose and influencing one another."
+    },
+    {
+      "topic": "Nature & Definition of Group Communication",
+      "difficulty": "easy",
+      "stem": "How does group communication fundamentally differ from interpersonal communication and public speaking?",
+      "options": [
+        "It uses only written channels",
+        "The group serves simultaneously as both communicator and audience",
+        "It prohibits nonverbal feedback",
+        "It involves no shared goal"
+      ],
+      "correctIndex": 1,
+      "explanation": "Unlike one-to-one interpersonal communication or one-to-many public speaking, in group communication the group is both communicator and audience."
+    },
+    {
+      "topic": "Elements & Structure of Group Communication",
+      "difficulty": "easy",
+      "stem": "Which structural pattern in group communication places one person at the hub of information flow?",
+      "options": [
+        "Decentralization",
+        "Centralization",
+        "Emergence",
+        "Structuration"
+      ],
+      "correctIndex": 1,
+      "explanation": "Centralization places one person as the communication hub, whereas decentralization distributes participation more equally."
+    },
+    {
+      "topic": "Elements & Structure of Group Communication",
+      "difficulty": "medium",
+      "stem": "Which of the following lists ONLY recognized noise or barrier categories in group communication?",
+      "options": [
+        "Physical, semantic, psychological, and cultural",
+        "Forming, storming, norming, and performing",
+        "Consensus, majority, expert, and avoiding",
+        "Task, relational, topical, and structural"
+      ],
+      "correctIndex": 0,
+      "explanation": "UIL-MCM 201 identifies physical, semantic, psychological, and cultural barriers as types of noise in group communication."
+    },
+    {
+      "topic": "Theoretical Paradigms & Models",
+      "difficulty": "medium",
+      "stem": "Which theory views a group as an open system of interdependent inputs, communication processes, and decision outputs where changes in one part affect the whole?",
+      "options": [
+        "Symbolic Convergence Theory",
+        "Systems Theory",
+        "Muted Group Theory",
+        "Structuration Theory"
+      ],
+      "correctIndex": 1,
+      "explanation": "Systems Theory treats a group as an open system of interdependent elements (inputs, processes, outputs)."
+    },
+    {
+      "topic": "Theoretical Paradigms & Models",
+      "difficulty": "medium",
+      "stem": "Which theorist developed Symbolic Convergence Theory (SCT), arguing that shared 'fantasy themes' and narratives build a sense of 'we' and group cohesion?",
+      "options": [
+        "Anthony Giddens",
+        "Ernest Bormann",
+        "Bruce Tuckman",
+        "Joseph McGrath"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ernest Bormann's Symbolic Convergence Theory explains how shared stories and fantasy themes foster shared consciousness and cohesion."
+    },
+    {
+      "topic": "Theoretical Paradigms & Models",
+      "difficulty": "medium",
+      "stem": "Based on Anthony Giddens' work, which theory holds that group communication both creates and is constrained by social norms and rules?",
+      "options": [
+        "Structuration Theory",
+        "Functional Theory",
+        "Punctuated Equilibrium Model",
+        "Time, Interaction, and Performance Theory"
+      ],
+      "correctIndex": 0,
+      "explanation": "Structuration Theory (Anthony Giddens) explains how members draw on rules and resources in interaction while reproducing those same norms."
+    },
+    {
+      "topic": "Theoretical Paradigms & Models",
+      "difficulty": "medium",
+      "stem": "In Fisher's Model of Decision Emergence, during which phase does group consensus begin forming after debate over solutions?",
+      "options": [
+        "Orientation",
+        "Conflict",
+        "Emergence",
+        "Reinforcement"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fisher's four phases progress through Orientation, Conflict, Emergence (consensus starts forming), and Reinforcement."
+    },
+    {
+      "topic": "Theoretical Paradigms & Models",
+      "difficulty": "medium",
+      "stem": "What are the four sequential phases in Tubbs' Theory of Small Group Communication?",
+      "options": [
+        "Forming, storming, norming, performing",
+        "Orientation, conflict, consensus, closure",
+        "Inception, problem solving, conflict resolution, execution",
+        "Dependency, fight, trust, productivity"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tubbs outlines orientation, conflict, consensus, and closure, emphasizing that well-managed conflict can be constructive."
+    },
+    {
+      "topic": "Theoretical Paradigms & Models",
+      "difficulty": "hard",
+      "stem": "In Poole's Multiple Sequence Model, what are 'breakpoints'?",
+      "options": [
+        "Moments when groups dissolve permanently",
+        "Moments when groups shift direction across task, relational, and topical tracks",
+        "Communication barriers caused by semantic ambiguity",
+        "Formal votes taken under majority rule"
+      ],
+      "correctIndex": 1,
+      "explanation": "Poole rejects strictly linear models, describing clusters of task, relational, and topical tracks punctuated by breakpoints where direction shifts."
+    },
+    {
+      "topic": "Theoretical Paradigms & Models",
+      "difficulty": "medium",
+      "stem": "Functional Theory judges the quality of group communication primarily by:",
+      "options": [
+        "How well communication performs key tasks such as problem analysis, alternative evaluation, and selecting optimal solutions",
+        "How quickly the group reaches its midpoint deadline",
+        "Whether an appointed leader makes every decision unilaterally",
+        "The emotional closeness of primary group members"
+      ],
+      "correctIndex": 0,
+      "explanation": "Functional Theory focuses on functions including problem analysis, goal setting, identifying alternatives, evaluating consequences, and choosing the best option."
+    },
+    {
+      "topic": "Group Formation & Development Models",
+      "difficulty": "easy",
+      "stem": "In Bruce Tuckman's model, which stage involves members asserting opinions, competing for roles, and challenging authority?",
+      "options": [
+        "Forming",
+        "Storming",
+        "Norming",
+        "Performing"
+      ],
+      "correctIndex": 1,
+      "explanation": "Storming is characterized by power struggles, negotiation, and competition for roles."
+    },
+    {
+      "topic": "Group Formation & Development Models",
+      "difficulty": "easy",
+      "stem": "At which stage in Tuckman's framework is a group considered fully functional and cohesive?",
+      "options": [
+        "Forming",
+        "Storming",
+        "Norming",
+        "Performing"
+      ],
+      "correctIndex": 3,
+      "explanation": "A group technically forms at Forming, but becomes fully functional and cohesive only at the Performing stage."
+    },
+    {
+      "topic": "Group Formation & Development Models",
+      "difficulty": "medium",
+      "stem": "Which stage of Tuckman's model is sometimes omitted in temporary groups or focused on formal and emotional separation after task completion?",
+      "options": [
+        "Norming",
+        "Adjourning",
+        "Storming",
+        "Orientation"
+      ],
+      "correctIndex": 1,
+      "explanation": "Adjourning occurs when tasks conclude and members reflect on accomplishments before disbanding."
+    },
+    {
+      "topic": "Group Formation & Development Models",
+      "difficulty": "medium",
+      "stem": "Connie Gersick's Punctuated Equilibrium Model (1988, 1991) proposes that temporary task groups experience a critical transition:",
+      "options": [
+        "Immediately after the first five minutes of meeting",
+        "At the midpoint of the group's timeline",
+        "Only after the deadline has passed",
+        "Gradually through five equal linear stages"
+      ],
+      "correctIndex": 1,
+      "explanation": "Gersick found that temporary project groups stay in Phase 1 inertia until a sudden Midpoint Transition triggers reassessment and Phase 2 acceleration."
+    },
+    {
+      "topic": "Group Formation & Development Models",
+      "difficulty": "medium",
+      "stem": "Compared to Tuckman's model, Gersick's Punctuated Equilibrium Model is best suited for:",
+      "options": [
+        "Long-term ongoing groups with evolving personal relationships",
+        "Temporary, project-based groups operating under strict deadlines",
+        "Primary family groups with lifelong emotional ties",
+        "Informal social cliques with no deadlines"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tuckman fits long-term/ongoing groups and gradual change, whereas Gersick fits temporary, deadline-driven project teams."
+    },
+    {
+      "topic": "Group Formation & Development Models",
+      "difficulty": "medium",
+      "stem": "In Susan Wheelan's Integrated Model of Group Development (IMGD), which stage is the ONLY one where groups achieve true high performance?",
+      "options": [
+        "Stage 1: Dependency and Inclusion",
+        "Stage 2: Counter-dependency and Fight",
+        "Stage 3: Trust and Structure",
+        "Stage 4: Productivity and Work"
+      ],
+      "correctIndex": 3,
+      "explanation": "Wheelan emphasizes that only Stage 4 (Productivity and Work) achieves true high performance."
+    },
+    {
+      "topic": "Group Formation & Development Models",
+      "difficulty": "medium",
+      "stem": "In Wheelan's IMGD, what characterizes Stage 2 (Counter-dependency and Fight)?",
+      "options": [
+        "Cautious communication and dependence on the leader",
+        "Members challenging authority and roles, producing explicit conflict and tension",
+        "Formal separation and acknowledgment of outcomes",
+        "Clear role structure and high psychological safety"
+      ],
+      "correctIndex": 1,
+      "explanation": "Stage 2 involves challenging authority and roles, explicit conflict, tension, and power struggles."
+    },
+    {
+      "topic": "Group Formation & Development Models",
+      "difficulty": "medium",
+      "stem": "Joseph McGrath's Time, Interaction, and Performance (TIP) Theory states that groups engage in functions across which three domains?",
+      "options": [
+        "Forming, storming, and norming",
+        "Production tasks, well-being tasks, and member support tasks",
+        "Consensus, majority, and expert decision-making",
+        "Task tracks, relational tracks, and breakpoints"
+      ],
+      "correctIndex": 1,
+      "explanation": "McGrath's TIP Theory divides group functions into production (work), well-being (relationships/motivation), and member support (coordination/role management)."
+    },
+    {
+      "topic": "Group Formation & Development Models",
+      "difficulty": "hard",
+      "stem": "In McGrath's TIP Theory, which performance mode involves goal setting, planning, and defining direction?",
+      "options": [
+        "Inception activities",
+        "Problem-solving activities",
+        "Conflict resolution activities",
+        "Execution activities"
+      ],
+      "correctIndex": 0,
+      "explanation": "TIP Theory's four non-linear modes are Inception, Problem-solving, Conflict resolution, and Execution activities."
+    },
+    {
+      "topic": "Leadership, Power & Influence",
+      "difficulty": "medium",
+      "stem": "According to the functional leadership model in UIL-MCM 201, leadership in a group is primarily:",
+      "options": [
+        "Restricted exclusively to the formally appointed chairperson",
+        "Ensuring necessary tasks are handled through behaviors rather than a single person",
+        "Exercising coercive authority to silence dissenting voices",
+        "Avoiding all task and maintenance responsibilities"
+      ],
+      "correctIndex": 1,
+      "explanation": "Functional leadership emphasizes behaviors ensuring necessary tasks are handled, not necessarily one appointed person."
+    },
+    {
+      "topic": "Leadership, Power & Influence",
+      "difficulty": "medium",
+      "stem": "Which concept explains how certain group voices become marginalized due to language, power, or cultural norms?",
+      "options": [
+        "Symbolic convergence",
+        "Muted group theory",
+        "Punctuated equilibrium",
+        "Social loafing"
+      ],
+      "correctIndex": 1,
+      "explanation": "Muted group theory highlights how marginalized members can be silenced by dominant language, power, or cultural norms."
+    },
+    {
+      "topic": "Conflict in Group Communication",
+      "difficulty": "easy",
+      "stem": "Disagreements about the content, goals, or procedures of a group's work—often beneficial when managed because they encourage deeper thinking—constitute:",
+      "options": [
+        "Relationship conflict",
+        "Task conflict",
+        "Value conflict",
+        "Structural conflict"
+      ],
+      "correctIndex": 1,
+      "explanation": "Task conflict centers on content, goals, or work procedures and can stimulate creativity when constructively managed."
+    },
+    {
+      "topic": "Conflict in Group Communication",
+      "difficulty": "easy",
+      "stem": "Which type of group conflict arises from interpersonal tensions, emotions, or personality clashes and is usually harmful to trust and morale?",
+      "options": [
+        "Task conflict",
+        "Process conflict",
+        "Relationship conflict",
+        "Structural conflict"
+      ],
+      "correctIndex": 2,
+      "explanation": "Relationship conflict stems from emotional or personality clashes and typically harms trust, cooperation, and morale."
+    },
+    {
+      "topic": "Conflict in Group Communication",
+      "difficulty": "medium",
+      "stem": "Arguing over who should lead a task, timelines, or how responsibilities should be divided exemplifies:",
+      "options": [
+        "Process conflict",
+        "Value conflict",
+        "Task conflict",
+        "Relationship conflict"
+      ],
+      "correctIndex": 0,
+      "explanation": "Process conflict involves disagreements about how work should be done—roles, responsibilities, and timelines."
+    },
+    {
+      "topic": "Conflict in Group Communication",
+      "difficulty": "medium",
+      "stem": "Conflict triggered by organizational factors such as limited resources, unclear roles, or hierarchy is termed:",
+      "options": [
+        "Value conflict",
+        "Structural conflict",
+        "Task conflict",
+        "Relationship conflict"
+      ],
+      "correctIndex": 1,
+      "explanation": "Structural conflict is caused by organizational factors like scarce resources, unclear roles, or hierarchy."
+    },
+    {
+      "topic": "Conflict Management (Thomas–Kilmann Model)",
+      "difficulty": "medium",
+      "stem": "In the Thomas–Kilmann Conflict Model, which style works together toward a win-win solution and is best for complex, long-term issues despite being time-consuming?",
+      "options": [
+        "Compromising",
+        "Accommodating",
+        "Collaborating",
+        "Competing"
+      ],
+      "correctIndex": 2,
+      "explanation": "Collaborating (problem-solving) seeks a win-win outcome requiring high assertiveness and cooperativeness."
+    },
+    {
+      "topic": "Conflict Management (Thomas–Kilmann Model)",
+      "difficulty": "medium",
+      "stem": "Which conflict management style involves giving in to preserve harmony or relationships, risking resentment or power imbalance?",
+      "options": [
+        "Avoiding",
+        "Accommodating (Yielding)",
+        "Competing (Forcing)",
+        "Compromising"
+      ],
+      "correctIndex": 1,
+      "explanation": "Accommodating prioritizes preserving relationships over the immediate issue, which can risk resentment or imbalance."
+    },
+    {
+      "topic": "Conflict Management (Thomas–Kilmann Model)",
+      "difficulty": "easy",
+      "stem": "When is the 'Competing (Forcing)' conflict management style most appropriate in a group?",
+      "options": [
+        "When the issue is trivial and emotions are calm",
+        "During emergencies or when defending core principles",
+        "Whenever long-term mutual buy-in is top priority",
+        "When all members share equal technical expertise"
+      ],
+      "correctIndex": 1,
+      "explanation": "Competing uses authority or persuasion to win and is appropriate in emergencies or when defending principles."
+    },
+    {
+      "topic": "Conflict Management (Thomas–Kilmann Model)",
+      "difficulty": "medium",
+      "stem": "What is the primary risk of relying on the 'Compromising' style in group conflict?",
+      "options": [
+        "It always damages personal relationships permanently",
+        "Middle-ground solutions may not fully satisfy anyone",
+        "Problems are completely ignored and left unresolved",
+        "It guarantees groupthink in large committees"
+      ],
+      "correctIndex": 1,
+      "explanation": "Compromising gives quick temporary solutions where each party concedes part of their demands, so neither is fully satisfied."
+    },
+    {
+      "topic": "Decision Making & Decision Rules",
+      "difficulty": "easy",
+      "stem": "Which decision rule requires that all members agree to or can support the final choice, even if it is not their first preference?",
+      "options": [
+        "Majority rule",
+        "Consensus decision-making",
+        "Expert decision rule",
+        "Centralized decree"
+      ],
+      "correctIndex": 1,
+      "explanation": "Consensus requires unanimous agreement or support from all members, yielding high commitment."
+    },
+    {
+      "topic": "Decision Making & Decision Rules",
+      "difficulty": "medium",
+      "stem": "What is a major disadvantage of consensus decision-making when pressure for unity becomes excessive?",
+      "options": [
+        "Minority voices are formally outvoted in seconds",
+        "It is time-consuming and carries a risk of groupthink",
+        "Only one expert is allowed to speak",
+        "It eliminates all thorough discussion"
+      ],
+      "correctIndex": 1,
+      "explanation": "Consensus can take significant time and risks groupthink if pressure for unanimity suppresses dissent."
+    },
+    {
+      "topic": "Decision Making & Decision Rules",
+      "difficulty": "easy",
+      "stem": "When is the 'Majority Rule' decision-making method most effective?",
+      "options": [
+        "In small teams requiring deep emotional reconciliation",
+        "In large groups making routine or time-sensitive decisions",
+        "In highly specialized technical audits requiring one specialist",
+        "When every member must feel zero disagreement"
+      ],
+      "correctIndex": 1,
+      "explanation": "Majority rule (>50% vote) is fast, democratic, and works best for large groups or routine/time-sensitive decisions."
+    },
+    {
+      "topic": "Decision Making & Decision Rules",
+      "difficulty": "medium",
+      "stem": "Which decision rule works best for technical, specialized, or complex matters where accuracy matters more than broad participation?",
+      "options": [
+        "Majority rule",
+        "Consensus rule",
+        "Expert decision rule",
+        "Informal rumor channel"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Expert Decision Rule defers to the member with the greatest knowledge/expertise on the topic."
+    },
+    {
+      "topic": "Group Problem Solving",
+      "difficulty": "medium",
+      "stem": "In the 6-step Standard Group Problem-Solving Model, which step focuses on brainstorming without judgment and encouraging multiple viewpoints?",
+      "options": [
+        "Step 1: Identify and Define the Problem",
+        "Step 2: Analyze the Problem",
+        "Step 3: Generate Possible Solutions",
+        "Step 4: Evaluate and Select the Best Solution"
+      ],
+      "correctIndex": 2,
+      "explanation": "Step 3 (Generate Possible Solutions) encourages unjudged brainstorming and creative alternatives before evaluation in Step 4."
+    },
+    {
+      "topic": "Group Problem Solving",
+      "difficulty": "easy",
+      "stem": "What happens in Step 6 (Follow-Up and Evaluate Results) of the standard group problem-solving model?",
+      "options": [
+        "Members clarify initial symptoms and root causes",
+        "Members monitor progress and make modifications if necessary",
+        "Members vote by majority rule on competing proposals",
+        "Members separate emotionally at adjourning"
+      ],
+      "correctIndex": 1,
+      "explanation": "Step 6 monitors implementation progress and modifies the solution if needed."
+    },
+    {
+      "topic": "Group Roles & Member Types",
+      "difficulty": "easy",
+      "stem": "According to Benne & Sheats (1948) Group Role Theory, group roles are categorized into:",
+      "options": [
+        "Primary, secondary, and virtual roles",
+        "Task-oriented, maintenance (relationship-oriented), and self-oriented (individualistic) roles",
+        "Centralized, decentralized, and formal roles",
+        "Forming, storming, and performing roles"
+      ],
+      "correctIndex": 1,
+      "explanation": "Benne & Sheats (1948) classify group roles into task-oriented, maintenance, and self-oriented categories."
+    },
+    {
+      "topic": "Group Roles & Member Types",
+      "difficulty": "medium",
+      "stem": "According to Adler et al. (2021), silence from a withdrawn group member does not always indicate lack of ideas, but may reflect:",
+      "options": [
+        "Dominant leadership style",
+        "Communication anxiety",
+        "Structural conflict",
+        "Excessive task orientation"
+      ],
+      "correctIndex": 1,
+      "explanation": "Adler et al. (2021) note that silence may reflect communication anxiety; handling includes gentle direct questions and pair discussions."
+    },
+    {
+      "topic": "Group Roles & Member Types",
+      "difficulty": "medium",
+      "stem": "According to Janis (1982), how does 'The Critic or Evaluator' help a group when handled constructively?",
+      "options": [
+        "By accelerating dominance over quiet members",
+        "By questioning assumptions and helping avoid poor decisions and groupthink",
+        "By ignoring logic and prioritizing personal gain",
+        "By turning task conflict into personal attacks"
+      ],
+      "correctIndex": 1,
+      "explanation": "Critics/evaluators focus on logic and evidence, helping groups avoid poor decisions and groupthink when paired with solution-building."
+    },
+    {
+      "topic": "Group Roles & Member Types",
+      "difficulty": "easy",
+      "stem": "Which group member type promotes harmony, mediates conflict, and encourages participation as a maintenance role?",
+      "options": [
+        "The Dominator",
+        "The Socializer (Harmonizer)",
+        "The Self-Centered Member",
+        "The Aggressive Member"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Socializer (Harmonizer) sustains a positive group climate by mediating conflict and encouraging participation."
+    },
+    {
+      "topic": "Group Roles & Member Types",
+      "difficulty": "medium",
+      "stem": "What is the recommended way to handle an 'Aggressive or Argumentative Member' in group communication?",
+      "options": [
+        "Match their hostility with personal counterattacks",
+        "Acknowledge emotions without endorsing hostility and refocus discussion on issues, not personalities",
+        "Immediately disband the group without discussion",
+        "Exclude all critical questions from the agenda"
+      ],
+      "correctIndex": 1,
+      "explanation": "Handling aggressive members involves acknowledging emotions, refocusing on issues rather than personalities, and applying conflict management."
+    },
+    {
+      "topic": "Group Roles & Member Types",
+      "difficulty": "medium",
+      "stem": "How should a group handle 'The Dominator' who talks excessively, interrupts others, and imposes opinions?",
+      "options": [
+        "Allow them to speak uninterrupted to save time",
+        "Politely redirect conversation, set turn-taking ground rules, and invite quieter members to contribute",
+        "Assign them sole decision-making authority",
+        "Ignore them completely using the avoiding style"
+      ],
+      "correctIndex": 1,
+      "explanation": "Unchecked dominance reduces satisfaction and creativity; turn-taking ground rules and polite redirection keep participation balanced."
+    },
+    {
+      "topic": "Types of Groups",
+      "difficulty": "easy",
+      "stem": "Small, long-term groups characterized by close personal relationships and strong emotional ties—such as family and close friends—are called:",
+      "options": [
+        "Secondary groups",
+        "Primary groups",
+        "Task groups",
+        "Formal groups"
+      ],
+      "correctIndex": 1,
+      "explanation": "Primary groups (Tubbs & Moss, 2008) fulfill social and emotional needs through close, long-term personal bonds."
+    },
+    {
+      "topic": "Types of Groups",
+      "difficulty": "easy",
+      "stem": "Which type of group is created specifically to complete a defined assignment or solve a problem, often disbanding once the objective is achieved?",
+      "options": [
+        "Primary group",
+        "Task group",
+        "Self-help group",
+        "Informal group"
+      ],
+      "correctIndex": 1,
+      "explanation": "Task groups are formed to complete a specific task or solve a problem and typically disband afterward."
+    },
+    {
+      "topic": "Types of Groups",
+      "difficulty": "easy",
+      "stem": "Study groups and skills workshops formed to acquire knowledge or develop capabilities are classified as:",
+      "options": [
+        "Learning groups",
+        "Primary groups",
+        "Self-help groups",
+        "Formal departments"
+      ],
+      "correctIndex": 0,
+      "explanation": "Learning groups (Gamble & Gamble, 2013) exist to acquire knowledge or develop skills."
+    },
+    {
+      "topic": "Types of Groups",
+      "difficulty": "medium",
+      "stem": "How do 'Formal Groups' differ from 'Informal Groups'?",
+      "options": [
+        "Formal groups exist only online, while informal groups meet face-to-face",
+        "Formal groups are established by an organization with clearly defined roles, while informal groups emerge naturally from shared interests and personal ties",
+        "Informal groups are always larger and more impersonal than formal groups",
+        "Formal groups never use written communication channels"
+      ],
+      "correctIndex": 1,
+      "explanation": "Formal groups are organizationally created with defined membership/roles, whereas informal groups form naturally through social interaction."
+    },
+    {
+      "topic": "Virtual & Mediated Group Communication",
+      "difficulty": "medium",
+      "stem": "Which pair accurately distinguishes synchronous from asynchronous virtual group communication?",
+      "options": [
+        "Email and discussion boards are synchronous; live video conferencing is asynchronous",
+        "Live video/teleconferencing is synchronous; email and discussion boards are asynchronous",
+        "Face-to-face meetings are asynchronous; postal mail is synchronous",
+        "Both email and live video conferencing are always synchronous"
+      ],
+      "correctIndex": 1,
+      "explanation": "Synchronous communication happens in real time (video/teleconferencing); asynchronous communication occurs across delayed intervals (email, boards)."
+    },
+    {
+      "topic": "Virtual & Mediated Group Communication",
+      "difficulty": "easy",
+      "stem": "Which of the following is a primary challenge of virtual/mediated group communication?",
+      "options": [
+        "Excessive physical proximity in the same room",
+        "Lack of social/nonverbal cues, isolation, and time-zone coordination",
+        "Inability to use shared documents",
+        "Overabundance of immediate eye contact"
+      ],
+      "correctIndex": 1,
+      "explanation": "Virtual groups face reduced social cues, potential isolation, and coordination challenges across time zones."
+    },
+    {
+      "topic": "Cultural & Diversity Issues",
+      "difficulty": "medium",
+      "stem": "In intercultural group communication, differences in how comfortable members feel challenging authority or superiors relate directly to:",
+      "options": [
+        "Power distance",
+        "Semantic convergence",
+        "Trophic transfer",
+        "Breakpoint frequency"
+      ],
+      "correctIndex": 0,
+      "explanation": "UIL-MCM 201 highlights power distance, direct vs indirect communication, language barriers, and differing nonverbal norms in diverse groups."
+    },
+    {
+      "topic": "Communication Skills for Groups",
+      "difficulty": "easy",
+      "stem": "Paraphrasing, clarifying, and reflecting back a speaker's points are core practices of which group communication skill?",
+      "options": [
+        "Competing conflict style",
+        "Active listening and feedback",
+        "Centralized gatekeeping",
+        "Formal adjourning"
+      ],
+      "correctIndex": 1,
+      "explanation": "Active listening and feedback involve paraphrasing, clarifying, and reflecting back to confirm shared understanding."
+    }
   ]
 };

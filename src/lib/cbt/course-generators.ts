@@ -2544,3 +2544,392 @@ export function generateScopedComputing(
     }
   }
 }
+
+export function generateScopedMcm(
+  courseCode: string,
+  template: number,
+  rng: () => number,
+): GeneratedPayload {
+  const contexts = [
+    "a newsroom editorial desk",
+    "a campus radio production crew",
+    "an advertising agency pitch team",
+    "a public relations crisis committee",
+    "a community media NGO",
+    "a documentary film production team",
+    "a 200-level Mass Communication study group",
+    "a faculty editorial board",
+    "an investigative journalism unit",
+    "a campus magazine committee",
+    "a student media subcommittee",
+    "a corporate communications team",
+  ];
+  const ctx = contexts[randInt(rng, 0, contexts.length - 1)];
+  const mode = template % 8;
+
+  // Mode 0: Types of Conflict (Dr. Ismail Olawale Lecture Notes)
+  if (mode === 0) {
+    const conflicts: [string, string, string, [string, string, string]][] = [
+      [
+        "Task Conflict",
+        "members disagree on the headline angle, campaign objectives, or best strategic content for a project",
+        "Task conflict concerns content, goals, or work procedures and can stimulate deeper thinking if managed well.",
+        ["Relationship Conflict", "Structural Conflict", "Value Conflict"],
+      ],
+      [
+        "Relationship Conflict",
+        "interpersonal tensions erupt from hurt emotions, personality clashes, or miscommunication between colleagues",
+        "Relationship conflict stems from emotions and personality clashes and usually reduces trust, cooperation, and morale.",
+        ["Task Conflict", "Process Conflict", "Structural Conflict"],
+      ],
+      [
+        "Process Conflict",
+        "members argue over who should lead a segment, how tasks are divided, and which timeline to follow",
+        "Process conflict centers on how work should be executed—roles, responsibilities, and timelines.",
+        ["Value Conflict", "Task Conflict", "Relationship Conflict"],
+      ],
+      [
+        "Value Conflict",
+        "deeply held ethical convictions, cultural norms, or moral beliefs clash over whether to publish a sensitive story",
+        "Value conflict arises from clashes in deeply held beliefs, ethics, or cultural values and is often intense to resolve.",
+        ["Process Conflict", "Structural Conflict", "Task Conflict"],
+      ],
+      [
+        "Structural Conflict",
+        "friction is triggered by scarce studio equipment, unclear job descriptions, or rigid organizational hierarchy",
+        "Structural conflict is caused by organizational factors such as limited resources, unclear roles, or hierarchy.",
+        ["Relationship Conflict", "Value Conflict", "Task Conflict"],
+      ],
+      [
+        "Task Conflict",
+        "team members debate two competing editorial strategies to improve audience engagement",
+        "Disagreements over goals, content, or strategic solutions reflect task conflict, which can enhance decision quality.",
+        ["Relationship Conflict", "Value Conflict", "Process Conflict"],
+      ],
+      [
+        "Process Conflict",
+        "producers disagree on how editing duties and reporting shifts should be allocated across the week",
+        "Disagreements about dividing work and assigning responsibilities are classic process conflict.",
+        ["Task Conflict", "Relationship Conflict", "Structural Conflict"],
+      ],
+      [
+        "Structural Conflict",
+        "overlapping authority lines and inadequate budget allocations create recurring friction among sub-units",
+        "Organizational resource constraints and ambiguous hierarchy produce structural conflict.",
+        ["Value Conflict", "Relationship Conflict", "Process Conflict"],
+      ],
+    ];
+    const [correct, scenario, exp, bad] = conflicts[randInt(rng, 0, conflicts.length - 1)];
+    const stems = [
+      `In ${ctx}, ${scenario}. Which type of conflict is occurring?`,
+      `During a meeting of ${ctx}, ${scenario}. Classify this conflict:`,
+      `Observing ${ctx}, you notice ${scenario}. This illustrates:`,
+    ];
+    return buildQuestion({
+      topic: "Conflict in Group Communication",
+      difficulty: "medium",
+      stem: stems[randInt(rng, 0, stems.length - 1)],
+      correct,
+      distractors: bad,
+      explanation: `${exp} (${courseCode})`,
+      rng,
+    });
+  }
+
+  // Mode 1: Thomas–Kilmann Conflict Management Styles
+  if (mode === 1) {
+    const styles: [string, string, string, [string, string, string]][] = [
+      [
+        "Avoiding",
+        "the issue is trivial or emotions are too heated and need time to cool down, though ignoring it risks escalation",
+        "Avoiding means withdrawing from conflict—useful for trivial issues or cooling off, but risks unresolved escalation.",
+        ["Competing (Forcing)", "Collaborating (Problem-Solving)", "Compromising"],
+      ],
+      [
+        "Accommodating (Yielding)",
+        "preserving group harmony and interpersonal relationships matters far more than winning the minor point, despite risking resentment",
+        "Accommodating yields to maintain relationships, though overuse can create resentment or power imbalance.",
+        ["Competing (Forcing)", "Avoiding", "Collaborating (Problem-Solving)"],
+      ],
+      [
+        "Competing (Forcing)",
+        "an urgent broadcast deadline emergency or defense of core journalistic ethics demands decisive authority, even if cooperation suffers",
+        "Competing relies on authority or persuasion to prevail—fitting emergencies or defending principles, though it can damage relationships.",
+        ["Accommodating (Yielding)", "Avoiding", "Compromising"],
+      ],
+      [
+        "Compromising",
+        "both sides agree to give up part of their demands for a quick temporary fix, even though neither gets full satisfaction",
+        "Compromising splits differences for quick temporary solutions, risking middle-ground outcomes that fully satisfy nobody.",
+        ["Collaborating (Problem-Solving)", "Competing (Forcing)", "Avoiding"],
+      ],
+      [
+        "Collaborating (Problem-Solving)",
+        "members invest extra time working together to craft a creative win-win solution for a complex, long-term challenge",
+        "Collaborating seeks win-win integration; it is best for complex long-term issues requiring commitment, though time-consuming.",
+        ["Avoiding", "Accommodating (Yielding)", "Competing (Forcing)"],
+      ],
+    ];
+    const [style, cue, exp, bad] = styles[randInt(rng, 0, styles.length - 1)];
+    const stems = [
+      `In ${ctx}, which Thomas–Kilmann conflict style applies when ${cue}?`,
+      `When managing disagreement in ${ctx}, which style fits a situation where ${cue}?`,
+      `Identify the Thomas–Kilmann conflict management style characterized in ${ctx} when ${cue}:`,
+    ];
+    return buildQuestion({
+      topic: "Conflict Management (Thomas–Kilmann Model)",
+      difficulty: "medium",
+      stem: stems[randInt(rng, 0, stems.length - 1)],
+      correct: style,
+      distractors: bad,
+      explanation: exp,
+      rng,
+    });
+  }
+
+  // Mode 2: Member Types & How to Handle Them (Ismail Fatai Olawale, Dec 2025)
+  if (mode === 2) {
+    const askHandling = randInt(rng, 0, 1) === 1;
+    const members: [string, string, string, [string, string, string], [string, string, string]][] = [
+      [
+        "The Leader (Coordinator)",
+        "guides discussion, sets goals and direction, and influences decision-making across forming to performing",
+        "Support leadership while encouraging inclusiveness, give respectful feedback, and share responsibility to prevent dominance",
+        ["The Dominator", "The Self-Centered Member", "The Silent Member"],
+        ["Allow them to silence dissenters unilaterally", "Withhold all feedback during meetings", "Eliminate shared responsibility completely"],
+      ],
+      [
+        "The Dominator",
+        "talks excessively, interrupts teammates, and imposes personal opinions onto the group",
+        "Politely redirect conversation, set turn-taking ground rules, and invite quieter members to contribute",
+        ["The Critic or Evaluator", "The Socializer (Harmonizer)", "The Idea Generator"],
+        ["Let them speak uninterrupted to finish faster", "Delegate every task to them alone", "Cancel group discussions permanently"],
+      ],
+      [
+        "The Silent or Withdrawn Member",
+        "rarely speaks, avoids eye contact, and appears shy or anxious rather than lacking ideas",
+        "Invite input with direct gentle questions, build a non-judgmental climate, and use pair or small-group discussions",
+        ["The Aggressive Member", "The Dominator", "The Self-Centered Member"],
+        ["Publicly reprimand them for staying quiet", "Ignore their presence throughout the project", "Force them to debate aggressively in front of everyone"],
+      ],
+      [
+        "The Aggressive or Argumentative Member",
+        "frequently disagrees using hostile, confrontational language and challenges peers personally",
+        "Acknowledge emotions without endorsing hostility, refocus discussion on issues instead of personalities, and apply conflict strategies",
+        ["The Socializer (Harmonizer)", "The Silent Member", "The Idea Generator"],
+        ["Respond with personal insults to assert control", "Endorse their hostile tone as passion", "Avoid addressing the issue forever"],
+      ],
+      [
+        "The Idea Generator (Creative Member)",
+        "produces numerous innovative possibilities that boost problem-solving and creativity",
+        "Encourage creativity, help refine and evaluate proposals, and balance creative ideas with practicality",
+        ["The Critic or Evaluator", "The Dominator", "The Self-Centered Member"],
+        ["Dismiss novel suggestions before discussion", "Restrict them to rigid routine paperwork only", "Prevent brainstorming during Step 3"],
+      ],
+      [
+        "The Critic or Evaluator",
+        "questions assumptions, highlights weaknesses, relies on logic and evidence, and guards against groupthink",
+        "Appreciate critical thinking, curb excessive negativity, and pair criticism with solution-building",
+        ["The Socializer (Harmonizer)", "The Silent Member", "The Dominator"],
+        ["Ban all questioning to preserve artificial unity", "Label them disloyal for pointing out flaws", "Skip evaluating consequences in decision-making"],
+      ],
+      [
+        "The Socializer (Harmonizer)",
+        "promotes harmony, mediates disagreements, and encourages inclusive participation as a maintenance role",
+        "Use them as mediators, keep attention focused on core tasks, and appreciate their emotional intelligence",
+        ["The Aggressive Member", "The Self-Centered Member", "The Dominator"],
+        ["Discourage relationship maintenance as off-topic", "Exclude them from conflict mediation", "Replace task goals entirely with socializing"],
+      ],
+      [
+        "The Self-Centered Member",
+        "focuses on personal gain, seeks attention, and disregards shared group objectives",
+        "Reinforce shared objectives, limit disruptive behavior, and assign clearly structured roles",
+        ["The Idea Generator", "The Leader (Coordinator)", "The Socializer (Harmonizer)"],
+        ["Reward attention-seeking with extra personal spotlight", "Remove role accountability altogether", "Abandon shared goals to suit one individual"],
+      ],
+    ];
+    const [mName, traits, handle, wrongNames, wrongHandles] = members[randInt(rng, 0, members.length - 1)];
+    if (askHandling) {
+      return buildQuestion({
+        topic: "Group Roles & Member Types",
+        difficulty: "medium",
+        stem: `In ${ctx}, how should the group constructively handle "${mName}"?`,
+        correct: handle,
+        distractors: wrongHandles,
+        explanation: `Per UIL-MCM 201 lecture notes on ${mName}: ${handle.toLowerCase()}.`,
+        rng,
+      });
+    }
+    return buildQuestion({
+      topic: "Group Roles & Member Types",
+      difficulty: "easy",
+      stem: `Within ${ctx}, a participant who ${traits} exemplifies which member type?`,
+      correct: mName,
+      distractors: wrongNames,
+      explanation: `${mName} is characterized by someone who ${traits}.`,
+      rng,
+    });
+  }
+
+  // Mode 3: Group Formation & Development Models (Tuckman, Wheelan, Fisher, Tubbs, McGrath, Gersick)
+  if (mode === 3) {
+    const stages: [string, string, string, [string, string, string], string][] = [
+      ["Tuckman's Stages", "Forming", "members introduce themselves, explore group purpose, and experience uncertainty over unclear roles and leadership", ["Storming", "Norming", "Performing"], "Forming is Tuckman's initial orientation stage marked by uncertainty, first impressions, and unclear roles."],
+      ["Tuckman's Stages", "Storming", "members assert opinions, compete for roles, and challenge authority or leadership structure", ["Forming", "Norming", "Adjourning"], "Storming involves power struggles, negotiation, and managing conflict tolerances."],
+      ["Tuckman's Stages", "Norming", "members agree on rules, establish norms, accept roles, and deepen trust and cooperation", ["Forming", "Storming", "Adjourning"], "Norming builds group cohesion, effective communication patterns, and role acceptance."],
+      ["Tuckman's Stages", "Performing", "roles are clearly defined, conflict is managed constructively, and the group achieves high productivity", ["Forming", "Storming", "Norming"], "Performing is when a Tuckman group becomes fully functional, cohesive, and highly productive."],
+      ["Tuckman's Stages", "Adjourning", "tasks conclude, members reflect on accomplishments, and the group formally and emotionally disbands", ["Norming", "Performing", "Storming"], "Adjourning marks task completion and separation (sometimes omitted in ongoing groups)."],
+      ["Wheelan's IMGD", "Stage 1: Dependency and Inclusion", "members seek acceptance and safety, communicate cautiously, and rely heavily on central leadership", ["Stage 2: Counter-dependency and Fight", "Stage 3: Trust and Structure", "Stage 4: Productivity and Work"], "Wheelan's Stage 1 parallels cautious inclusion and dependence on leader direction."],
+      ["Wheelan's IMGD", "Stage 2: Counter-dependency and Fight", "members challenge authority and roles explicitly, generating tension and power struggles", ["Stage 1: Dependency and Inclusion", "Stage 4: Productivity and Work", "Stage 5: Termination"], "Wheelan's Stage 2 surfaces explicit conflict as members negotiate authority and autonomy."],
+      ["Wheelan's IMGD", "Stage 3: Trust and Structure", "norms solidify, cooperation rises, and roles become clearly structured", ["Stage 1: Dependency and Inclusion", "Stage 2: Counter-dependency and Fight", "Stage 5: Termination"], "Stage 3 establishes psychological safety, trust, and clear role structure."],
+      ["Wheelan's IMGD", "Stage 4: Productivity and Work", "high cohesion and efficient communication prevail, achieving true high performance on task goals", ["Stage 1: Dependency and Inclusion", "Stage 2: Counter-dependency and Fight", "Stage 3: Trust and Structure"], "Wheelan emphasizes that only Stage 4 achieves true high performance."],
+      ["Fisher's Model", "Emergence", "heated debate subsides and consensus begins taking shape around a preferred solution", ["Orientation", "Conflict", "Reinforcement"], "Fisher's 4 phases are Orientation, Conflict, Emergence, and Reinforcement."],
+      ["Fisher's Model", "Reinforcement", "members rally behind the selected decision and commit to acting on it", ["Orientation", "Conflict", "Emergence"], "Reinforcement is the final phase of Fisher's Decision Emergence model."],
+      ["McGrath's TIP Theory", "Problem-solving activities", "members focus on resolving technical hurdles and generating solutions within a non-linear workflow", ["Inception activities", "Conflict resolution activities", "Execution activities"], "McGrath's 4 modes are Inception, Problem-solving, Conflict resolution, and Execution."],
+    ];
+    const [modelTopic, ans, desc, bad, exp] = stages[randInt(rng, 0, stages.length - 1)];
+    return buildQuestion({
+      topic: "Group Formation & Development Models",
+      difficulty: "medium",
+      stem: `In ${ctx} (${modelTopic}), which stage/phase occurs when ${desc}?`,
+      correct: ans,
+      distractors: bad,
+      explanation: exp,
+      rng,
+    });
+  }
+
+  // Mode 4: Types of Groups & Communication Channels/Networks
+  if (mode === 4) {
+    const isGroupType = randInt(rng, 0, 1) === 0;
+    if (isGroupType) {
+      const groupTypes: [string, string, [string, string, string], string][] = [
+        ["Primary Groups", "small, long-term circles with close personal ties and strong emotional bonds (e.g., family or close friends)", ["Secondary Groups", "Task Groups", "Formal Groups"], "Primary groups (Tubbs & Moss, 2008) satisfy social and emotional needs over the long term."],
+        ["Secondary Groups", "larger, more impersonal task-oriented collectives such as workplace committees or project teams", ["Primary Groups", "Self-help Groups", "Informal Groups"], "Secondary groups (Beebe & Masterson, 2015) are larger, less intimate, and goal-focused."],
+        ["Formal Groups", "organizationally created units with clearly defined membership, hierarchy, and official objectives", ["Informal Groups", "Primary Groups", "Self-help Groups"], "Formal groups (Gamble & Gamble, 2013) have explicit organizational roles and goals."],
+        ["Informal Groups", "natural social circles formed spontaneously around shared interests or friendships inside or outside organizations", ["Formal Groups", "Task Groups", "Learning Groups"], "Informal groups emerge naturally through personal interaction rather than official decree."],
+        ["Task Groups", "ad-hoc teams created to solve a specific problem or complete a single assignment before disbanding", ["Primary Groups", "Self-help Groups", "Informal Groups"], "Task groups focus on a specific objective and typically disband once completed."],
+        ["Learning Groups", "study groups or workshops formed specifically to acquire knowledge or build shared skills", ["Task Groups", "Primary Groups", "Self-help Groups"], "Learning groups center on knowledge acquisition and skill development."],
+        ["Self-help or Support Groups", "peer collectives sharing common challenges or experiences to offer mutual encouragement and support", ["Formal Groups", "Task Groups", "Secondary Groups"], "Self-help/support groups provide mutual emotional and practical support around shared challenges."],
+      ];
+      const [gType, desc, bad, exp] = groupTypes[randInt(rng, 0, groupTypes.length - 1)];
+      const stems = [
+        `In communication studies, ${desc} are classified as:`,
+        `While studying groups alongside ${ctx}, which category covers ${desc}?`,
+        `Identify the group classification defined as ${desc}:`,
+      ];
+      return buildQuestion({
+        topic: "Types of Groups",
+        difficulty: "easy",
+        stem: stems[randInt(rng, 0, stems.length - 1)],
+        correct: gType,
+        distractors: bad,
+        explanation: exp,
+        rng,
+      });
+    }
+
+    const channels: [string, string, [string, string, string], string][] = [
+      ["Face-to-Face Communication", "allows immediate verbal feedback and rich nonverbal cues that strengthen cohesion", ["Virtual Communication", "Formal Communication Channels", "Centralized Networks"], "Face-to-face interaction provides immediate feedback and full nonverbal cues."],
+      ["Virtual Communication", "relies on online meetings, emails, and messaging platforms to collaborate across distances", ["Face-to-Face Communication", "Informal Grapevine", "Primary Bonding"], "Virtual communication connects distributed members via digital media."],
+      ["Formal Communication Channels", "follows organizational hierarchy, official agendas, and institutional protocols", ["Informal Communication Channels", "Fantasy Themes", "Self-help Networks"], "Formal channels follow established structural protocols and reporting lines."],
+      ["Informal Communication Channels", "involves casual spontaneous exchanges that foster social bonding and boost team morale", ["Formal Communication Channels", "Expert Decision Rules", "Centralized Gatekeeping"], "Informal channels build morale and interpersonal trust outside rigid protocols."],
+      ["Decentralized Communication Network", "encourages open discussion where all members exchange messages relatively equally", ["Centralized Communication Network", "Muted Group Channel", "Unidirectional Broadcast"], "Decentralized networks distribute information openly across members, often improving satisfaction."],
+    ];
+    const [ch, desc, bad, exp] = channels[randInt(rng, 0, channels.length - 1)];
+    return buildQuestion({
+      topic: "How Groups Communicate",
+      difficulty: "easy",
+      stem: `In ${ctx}, which communication mode or pattern ${desc}?`,
+      correct: ch,
+      distractors: bad,
+      explanation: exp,
+      rng,
+    });
+  }
+
+  // Mode 5: Theories & Scholars
+  if (mode === 5) {
+    const theories: [string, string, [string, string, string], string][] = [
+      ["Systems Theory", "treats a group as an open system of interdependent inputs, processes, and outputs where changing one part affects the whole", ["Functional Theory", "Muted Group Theory", "Symbolic Convergence Theory"], "Systems Theory emphasizes interdependence among inputs, communication processes, and outputs."],
+      ["Functional Theory", "evaluates group communication by how well it performs problem analysis, goal setting, alternative evaluation, and optimal selection", ["Systems Theory", "Structuration Theory", "Symbolic Convergence Theory"], "Functional Theory links communication quality directly to decision-making functions."],
+      ["Symbolic Convergence Theory (Ernest Bormann)", "explains how shared narratives and 'fantasy themes' build a common consciousness and sense of 'we'", ["Structuration Theory (Anthony Giddens)", "Systems Theory", "Punctuated Equilibrium (Connie Gersick)"], "Bormann's SCT shows how shared stories create cohesion and group identity."],
+      ["Structuration Theory (Anthony Giddens)", "argues that group communication both creates and is constrained by social norms and rules", ["Symbolic Convergence Theory (Ernest Bormann)", "Functional Theory", "TIP Theory (Joseph McGrath)"], "Giddens' Structuration Theory explains the mutual shaping of rules/resources and communication."],
+      ["Poole's Multiple Sequence Model", "rejects strictly linear phase models in favor of task, relational, and topical tracks interrupted by breakpoints", ["Fisher's Model", "Tubbs' Theory", "Tuckman's Stage Model"], "Poole accommodates complexity and nondeterminism through parallel tracks and breakpoints."],
+      ["Muted Group Theory", "explains how dominant language, status, or cultural norms can silence or marginalize certain voices in a group", ["Symbolic Convergence Theory", "Functional Leadership Model", "Systems Theory"], "Muted Group Theory highlights power asymmetries that silence marginalized group members."],
+      ["Groupthink (Janis, 1982)", "occurs when excessive pressure for consensus and unanimity suppresses critical evaluation and dissenting viewpoints", ["Symbolic Convergence", "Decentralization", "Functional Leadership"], "Janis warned against groupthink; critical evaluators help groups avoid flawed decisions."],
+    ];
+    const [th, desc, bad, exp] = theories[randInt(rng, 0, theories.length - 1)];
+    return buildQuestion({
+      topic: "Theoretical Paradigms & Models",
+      difficulty: "medium",
+      stem: `When analyzing ${ctx}, which theoretical concept ${desc}?`,
+      correct: th,
+      distractors: bad,
+      explanation: exp,
+      rng,
+    });
+  }
+
+  // Mode 6: Decision Rules & 6-Step Problem-Solving Model
+  if (mode === 6) {
+    if (randInt(rng, 0, 1) === 0) {
+      const rules: [string, string, [string, string, string], string][] = [
+        ["Consensus Decision-Making", "all members must agree to or support the final decision, yielding high commitment despite taking longer", ["Majority Rule", "Expert Decision Rule", "Autocratic Decree"], "Consensus maximizes commitment and unity but can be time-consuming or risk groupthink."],
+        ["Majority Rule", "more than half of voting members approve a motion, making it fast and democratic for large or time-sensitive groups", ["Consensus Decision-Making", "Expert Decision Rule", "Accommodating Style"], "Majority rule (>50%) is fast and clear, though minority dissenters may feel ignored."],
+        ["Expert Decision Rule", "the member with the highest specialized knowledge makes the choice, ideal for technical accuracy when speed matters", ["Majority Rule", "Consensus Decision-Making", "Avoiding Style"], "Expert rule respects competence on technical matters, though others may feel excluded."],
+      ];
+      const [rule, desc, bad, exp] = rules[randInt(rng, 0, rules.length - 1)];
+      return buildQuestion({
+        topic: "Decision Making & Decision Rules",
+        difficulty: "easy",
+        stem: `In ${ctx}, which decision rule operates when ${desc}?`,
+        correct: rule,
+        distractors: bad,
+        explanation: exp,
+        rng,
+      });
+    }
+
+    const steps: [string, string, [string, string, string], string][] = [
+      ["Step 1: Identify and Define the Problem", "members clarify symptoms versus root causes and align on what the real issue is", ["Step 3: Generate Possible Solutions", "Step 5: Implement the Solution", "Step 6: Follow-Up and Evaluate Results"], "Problem solving begins by distinguishing symptoms from root causes and aligning group understanding."],
+      ["Step 2: Analyze the Problem", "members gather relevant information, opinions, data, and contributing factors", ["Step 1: Identify and Define the Problem", "Step 4: Evaluate and Select the Best Solution", "Step 5: Implement the Solution"], "Step 2 gathers evidence and analyzes contributing factors before brainstorming solutions."],
+      ["Step 3: Generate Possible Solutions", "the group brainstorms freely without premature judgment, welcoming creative and diverse viewpoints", ["Step 2: Analyze the Problem", "Step 4: Evaluate and Select the Best Solution", "Step 6: Follow-Up and Evaluate Results"], "Step 3 separates idea generation from evaluation to avoid stifling creativity."],
+      ["Step 4: Evaluate and Select the Best Solution", "members weigh feasibility, risks, and consequences and apply consensus, majority, or expert decision rules", ["Step 1: Identify and Define the Problem", "Step 3: Generate Possible Solutions", "Step 5: Implement the Solution"], "Step 4 evaluates candidate options against feasibility and risks using a chosen decision rule."],
+      ["Step 5: Implement the Solution", "members assign clear responsibilities, timelines, and resources while communicating clearly across the team", ["Step 2: Analyze the Problem", "Step 3: Generate Possible Solutions", "Step 6: Follow-Up and Evaluate Results"], "Step 5 operationalizes the chosen decision with owners, deadlines, and resources."],
+      ["Step 6: Follow-Up and Evaluate Results", "the group monitors ongoing progress and makes necessary modifications if outcomes fall short", ["Step 1: Identify and Define the Problem", "Step 3: Generate Possible Solutions", "Step 4: Evaluate and Select the Best Solution"], "Step 6 closes the feedback loop by tracking implementation outcomes."],
+    ];
+    const [step, desc, bad, exp] = steps[randInt(rng, 0, steps.length - 1)];
+    return buildQuestion({
+      topic: "Group Problem Solving",
+      difficulty: "medium",
+      stem: `During group problem solving in ${ctx}, which step occurs when ${desc}?`,
+      correct: step,
+      distractors: bad,
+      explanation: exp,
+      rng,
+    });
+  }
+
+  // Mode 7: Skills, Noise/Barriers, Virtual & Cultural Dynamics
+  const misc: [string, string, string, [string, string, string], string][] = [
+    ["Elements & Structure of Group Communication", "Semantic noise", "specialized jargon or ambiguous wording causes members to interpret the same message differently", ["Physical noise", "Centralized hubbing", "Synchronous feedback"], "Semantic noise arises from language ambiguity, jargon, or differing word interpretations."],
+    ["Elements & Structure of Group Communication", "Psychological noise", "prejudice, anxiety, or defensive emotional states distort how a listener interprets group remarks", ["Physical noise", "Channel bandwidth", "Decentralized structure"], "Psychological barriers involve internal mental distractions, anxiety, or biases."],
+    ["Elements & Structure of Group Communication", "Physical noise", "loud studio construction or poor microphone audio disrupts message reception during a meeting", ["Semantic noise", "Cultural noise", "Psychological noise"], "Physical noise consists of external environmental or technical interference."],
+    ["Communication Skills for Groups", "Open and probing questioning", "asking thoughtful follow-up questions deepens discussion and draws out fuller reasoning from teammates", ["Competing force", "Closed monologue", "Avoiding withdrawal"], "Questioning skills (open, probing, follow-up) deepen group inquiry and participation."],
+    ["Communication Skills for Groups", "Monitoring and evaluation", "conducting periodic check-ins, controlling the agenda, keeping time, and reflecting on group performance", ["Storming", "Muted silencing", "Semantic distortion"], "Monitoring and evaluation ensure agendas stay on track and dysfunctions are diagnosed early."],
+    ["Virtual & Mediated Group Communication", "Asynchronous mediated communication", "distributed members coordinate via email threads and shared discussion boards across different time zones", ["Face-to-face proxemics", "Synchronous video conferencing", "Primary emotional bonding"], "Asynchronous tools (email, boards) allow participation at different times without live presence."],
+    ["Cultural & Diversity Issues", "High vs low power distance", "cultural norms govern whether junior members feel comfortable questioning senior leaders directly", ["Trophic transfer", "Physical noise", "Tuckman adjourning"], "Power distance shapes hierarchy expectations and willingness to challenge authority in intercultural groups."],
+    ["Leadership, Power & Influence", "Emergent leadership", "an individual gradually earns influence and coordinates group direction through competence without formal appointment", ["Appointed leadership", "Structural conflict", "Muted group silencing"], "Leadership in groups can be formally appointed or organically emergent from interaction."],
+  ];
+  const [topic, correct, scenario, bad, exp] = misc[randInt(rng, 0, misc.length - 1)];
+  return buildQuestion({
+    topic,
+    difficulty: "medium",
+    stem: `In ${ctx}, identify the concept illustrated when ${scenario}:`,
+    correct,
+    distractors: bad,
+    explanation: exp,
+    rng,
+  });
+}

@@ -379,6 +379,64 @@ export const SYLLABUS_CONCEPTS: Record<
       exp: "Routers inspect destination IP addresses and consult routing tables to forward packets across subnets.",
     },
   ],
+  "MCM 201": [
+    {
+      topic: "Elements & Structure of Group Communication",
+      q: "Why does decentralized group communication often differ in satisfaction and speed from centralized communication?",
+      ok: "Decentralization lets all members share equal participation and open discussion, whereas centralization routes flow through one hub",
+      bad: ["Decentralization prohibits verbal feedback", "Centralization eliminates leadership and hierarchy", "Decentralized groups never experience noise or barriers"],
+      exp: "Per UIL-MCM 201, centralized networks funnel messages through one leader/hub while decentralized networks foster open, equal participation.",
+    },
+    {
+      topic: "Theoretical Paradigms & Models",
+      q: "Which three communication tracks operate concurrently in Poole's Multiple Sequence Model?",
+      ok: "Task track, relational track, and topical track",
+      bad: ["Primary track, secondary track, and virtual track", "Forming track, storming track, and norming track", "Assertive track, cooperative track, and passive track"],
+      exp: "Poole's Multiple Sequence Model tracks task, relational, and topical threads interrupted by breakpoints.",
+    },
+    {
+      topic: "Group Formation & Development Models",
+      q: "Which group development theorist emphasizes that groups shift non-linearly across Inception, Problem-solving, Conflict resolution, and Execution modes?",
+      ok: "Joseph McGrath (TIP Theory)",
+      bad: ["Bruce Tuckman", "Connie Gersick", "Ernest Bormann"],
+      exp: "McGrath's Time, Interaction, and Performance (TIP) Theory focuses on what groups do across four non-linear activity modes.",
+    },
+    {
+      topic: "Group Formation & Development Models",
+      q: "How does Susan Wheelan's IMGD primarily expand upon Bruce Tuckman's stage model?",
+      ok: "It refines the stages empirically and links member behaviors directly to measurable group productivity",
+      bad: ["It replaces stages with a single sudden midpoint crisis", "It eliminates any conflict stage from group development", "It restricts group formation to virtual email teams"],
+      exp: "Wheelan's Integrated Model of Group Development (IMGD) provides empirical behavioral evidence tying Stage 4 to high productivity.",
+    },
+    {
+      topic: "Communication Skills for Groups",
+      q: "Why does UIL-MCM 201 emphasize nonverbal behavior (eye contact, posture, proxemics, and even silence) in group settings?",
+      ok: "Even silence and nonverbal cues actively communicate meaning, engagement, or discomfort within the group",
+      bad: ["Nonverbal cues only matter in public speaking, not small groups", "Silence always proves a member has no ideas", "Proxemics replaces the need for listening and feedback"],
+      exp: "UIL-MCM 201 notes that eye contact, gestures, posture, proxemics, and even silence communicate in group settings.",
+    },
+    {
+      topic: "Decision Making & Decision Rules",
+      q: "What is a key disadvantage of using the Expert Decision Rule in a group?",
+      ok: "Overreliance on one expert who may lack communication/leadership skills, leaving other members feeling excluded",
+      bad: ["It takes longer than unanimous consensus in large groups", "It ignores technical competence completely", "It forces every decision to be settled by majority ballot"],
+      exp: "While expert rule yields high-quality technical decisions quickly, it risks exclusion and overreliance on one person.",
+    },
+    {
+      topic: "Virtual & Mediated Group Communication",
+      q: "Which set represents best practices for effective virtual/mediated group communication?",
+      ok: "Setting a clear agenda, agreeing on response-time norms, using shared collaborative tools, and holding periodic check-ins",
+      bad: ["Avoiding agendas and relying solely on unplanned email replies", "Eliminating check-ins to reduce coordination", "Using only synchronous calls across all time zones without notes"],
+      exp: "UIL-MCM 201 recommends clear agendas, response-time norms, shared documents, and periodic check-ins for virtual teams.",
+    },
+    {
+      topic: "Group Roles & Member Types",
+      q: "Which group role category in Benne & Sheats (1948) includes behaviors like seeking personal gain or attention while disregarding group goals?",
+      ok: "Self-oriented (individualistic) roles",
+      bad: ["Task-oriented roles", "Maintenance (relationship-oriented) roles", "Functional leadership roles"],
+      exp: "Self-oriented roles (such as blocker, dominator, or self-centered member) disrupt group goals if unchecked.",
+    },
+  ],
 };
 
 /** Course-specific parametric generators for STA 112, PHY 107/108, TCS 201/203, and specialized CS topics. */
@@ -736,6 +794,76 @@ export function generateSpecializedCourseQuestion(
       correct: `${secs} s`,
       distractors: [`${mb / mbps} s`, `${secs * 2} s`, `${secs / 2} s`],
       explanation: `${mb} MB = ${mb * 8} Mb; time = ${mb * 8} / ${mbps} = ${secs} s.`,
+      rng,
+    });
+  }
+
+  // MCM 201: Group Communication (Majority thresholds, Gersick midpoint timing, dyadic links, model comparisons)
+  if (courseCode === "MCM 201") {
+    const mode = template % 4;
+    if (mode === 0) {
+      const members = randInt(rng, 5, 45);
+      const majority = Math.floor(members / 2) + 1;
+      return buildQuestion({
+        topic: "Decision Making & Decision Rules",
+        difficulty: "easy",
+        stem: `A ${members}-member editorial committee adopts the Majority Rule. What is the minimum number of affirmative votes required to pass a motion?`,
+        correct: `${majority} votes`,
+        distractors: [
+          `${members} votes`,
+          `${Math.max(1, majority - 1)} votes`,
+          `${Math.min(members, majority + 2)} votes`,
+        ],
+        explanation: `Majority Rule requires more than half (>50%) of members: floor(${members}/2) + 1 = ${majority} votes.`,
+        rng,
+      });
+    }
+    if (mode === 1) {
+      const totalWeeks = randInt(rng, 2, 16) * 2;
+      const midpoint = totalWeeks / 2;
+      const teamLabel = [
+        "campus radio documentary crew",
+        "PR campaign committee",
+        "advertising pitch team",
+        "community media task group",
+      ][randInt(rng, 0, 3)];
+      return buildQuestion({
+        topic: "Group Formation & Development Models",
+        difficulty: "medium",
+        stem: `Under Connie Gersick's Punctuated Equilibrium Model, a temporary ${teamLabel} given a ${totalWeeks}-week project deadline typically experiences its critical Midpoint Transition around:`,
+        correct: `Week ${midpoint}`,
+        distractors: [`Week ${totalWeeks}`, `Week ${Math.max(1, midpoint - 3)}`, "Week 1"],
+        explanation: `Gersick's Punctuated Equilibrium Model places the sudden midpoint reassessment halfway through the timeline (${totalWeeks} / 2 = Week ${midpoint}).`,
+        rng,
+      });
+    }
+    if (mode === 2) {
+      const n = randInt(rng, 3, 18);
+      const links = (n * (n - 1)) / 2;
+      return buildQuestion({
+        topic: "Elements & Structure of Group Communication",
+        difficulty: "hard",
+        stem: `In a decentralized group of ${n} participants where every member can communicate directly one-to-one with every other member, how many unique dyadic communication channels n(n−1)/2 exist?`,
+        correct: `${links} channels`,
+        distractors: [`${n * n} channels`, `${n - 1} channels`, `${n * 2} channels`],
+        explanation: `Pairwise communication links among ${n} members equal ${n}(${n}−1)/2 = ${links} channels.`,
+        rng,
+      });
+    }
+    const models: [string, string, string, [string, string, string], string][] = [
+      ["Tuckman's Model", "long-term or ongoing groups", "Gradual linear sequence (Forming → Storming → Norming → Performing → Adjourning)", ["Two-phase inertia and midpoint crisis", "Cyclical task-driven modes only", "Fixed two-person dyads"], "Tuckman focuses on interpersonal and structural growth across gradual linear stages."],
+      ["Gersick's Punctuated Equilibrium", "temporary, project-based groups with strict deadlines", "Sudden and discontinuous transition at the timeline midpoint", ["Five gradual interpersonal stages", "Continuous orientation without urgency", "Unchanging routines until disbandment"], "Gersick emphasizes time pressure, Phase 1 inertia, and rapid post-midpoint acceleration."],
+      ["Wheelan's Integrated Model (IMGD)", "organizations seeking measurable team effectiveness", "Empirically refined stages linking behaviors directly to productivity outcomes", ["Purely non-linear task switching", "Single-meeting consensus", "Zero conflict phases"], "Wheelan links Stage 4 (Productivity and Work) empirically to high performance."],
+      ["McGrath's TIP Theory", "situations with variable task demands or dynamic workflows", "Cyclical, non-linear shifts across Inception, Problem Solving, Conflict Resolution, and Execution", ["Strictly irreversible linear stages", "A single midpoint deadline crisis", "Exclusive focus on emotional bonding"], "McGrath's TIP Theory is task-driven and cyclical across four performance modes."],
+    ];
+    const [mName, bestCtx, pattern, bad, exp] = models[randInt(rng, 0, models.length - 1)];
+    return buildQuestion({
+      topic: "Group Formation & Development Models",
+      difficulty: "medium",
+      stem: `In comparing group development models for ${bestCtx}, which pattern characterizes ${mName}?`,
+      correct: pattern,
+      distractors: bad,
+      explanation: exp,
       rng,
     });
   }

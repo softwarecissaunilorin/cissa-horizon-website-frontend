@@ -60,6 +60,7 @@ function buildApplication(params: {
   numericAnswer?: NonNullable<QuestionRubric["numericAnswer"]>;
   modelAnswer: string;
   explanation: string;
+  placeholder?: string;
   hint?: string;
 }): UniversalGeneratedPayload {
   return {
@@ -71,7 +72,7 @@ function buildApplication(params: {
     correctIndex: -1,
     acceptedAnswers: params.acceptedAnswers,
     modelAnswer: params.modelAnswer,
-    placeholder: "Enter your computed answer...",
+    placeholder: params.placeholder ?? "Enter your computed answer...",
     hint: params.hint ?? "Accepts integer, decimal, simple expression (e.g. 3/4), or value with units.",
     explanation: params.explanation,
     rubric: {
@@ -369,6 +370,102 @@ const CURATED_FILL_GAPS: FillGapSeed[] = [
     accepted: ["break-even", "breakeven", "break even"],
     exp: "At break-even, total contribution covers all fixed costs.",
     courses: ["ENT 211"],
+  },
+  {
+    topic: "Nature & Definition of Group Communication",
+    difficulty: "easy",
+    stem: "According to Tubbs (1995), group communication involves interactions among ______ or more individuals who share a common purpose and influence one another.",
+    accepted: ["three", "3"],
+    exp: "Group communication requires at least three individuals interacting around a shared goal.",
+    courses: ["MCM 201"],
+  },
+  {
+    topic: "Theoretical Paradigms & Models",
+    difficulty: "medium",
+    stem: "Ernest Bormann's Symbolic Convergence Theory (SCT) explains how sharing '______ themes' and narratives fosters a sense of 'we' and group cohesion.",
+    accepted: ["fantasy"],
+    exp: "Symbolic Convergence Theory centers on shared fantasy themes that generate shared group consciousness.",
+    courses: ["MCM 201"],
+  },
+  {
+    topic: "Theoretical Paradigms & Models",
+    difficulty: "medium",
+    stem: "In Poole's Multiple Sequence Model, moments when groups shift direction across task, relational, and topical tracks are called ______.",
+    accepted: ["breakpoints", "breakpoint"],
+    exp: "Poole identifies breakpoints as transition points where group communication tracks shift direction.",
+    courses: ["MCM 201"],
+  },
+  {
+    topic: "Theoretical Paradigms & Models",
+    difficulty: "medium",
+    stem: "______ Theory, based on Anthony Giddens, proposes that group communication both creates and is constrained by social structure (norms and rules).",
+    accepted: ["Structuration", "structuration theory"],
+    exp: "Giddens' Structuration Theory shows how members draw on and recreate social rules through interaction.",
+    courses: ["MCM 201"],
+  },
+  {
+    topic: "Group Formation & Development Models",
+    difficulty: "easy",
+    stem: "In Bruce Tuckman's five-stage framework, a group reaches full functionality and cohesion during the ______ stage.",
+    accepted: ["Performing", "performing stage"],
+    exp: "While groups form in Forming, they become fully functional and cohesive at the Performing stage.",
+    courses: ["MCM 201"],
+  },
+  {
+    topic: "Group Formation & Development Models",
+    difficulty: "medium",
+    stem: "Connie Gersick's Punctuated Equilibrium Model proposes that temporary task groups undergo sudden reassessment and acceleration at the ______ of their timeline.",
+    accepted: ["midpoint", "halfway point", "middle"],
+    exp: "Gersick's model highlights a critical Midpoint Transition halfway through a project timeline.",
+    courses: ["MCM 201"],
+  },
+  {
+    topic: "Group Formation & Development Models",
+    difficulty: "medium",
+    stem: "In Susan Wheelan's Integrated Model of Group Development (IMGD), only Stage 4—titled 'Productivity and ______'—achieves true high performance.",
+    accepted: ["Work"],
+    exp: "Wheelan's Stage 4 is Productivity and Work.",
+    courses: ["MCM 201"],
+  },
+  {
+    topic: "Decision Making & Decision Rules",
+    difficulty: "medium",
+    stem: "In group decision-making, excessive pressure for unanimity that suppresses critical evaluation and dissenting ideas creates the risk of ______.",
+    accepted: ["groupthink", "group think"],
+    exp: "Both Janis (1982) and UIL-MCM 201 notes warn that excessive unity pressure in consensus can cause groupthink.",
+    courses: ["MCM 201"],
+  },
+  {
+    topic: "Leadership, Power & Influence",
+    difficulty: "medium",
+    stem: "______ group theory explains how certain voices become marginalized in groups due to language, power, or cultural norms.",
+    accepted: ["Muted", "muted group"],
+    exp: "Muted group theory examines how power and norms silence non-dominant voices.",
+    courses: ["MCM 201"],
+  },
+  {
+    topic: "Group Roles & Member Types",
+    difficulty: "easy",
+    stem: "In Benne and Sheats' (1948) classification, roles that sustain positive group climate and resolve tension—such as the Socializer/Harmonizer—are called ______ roles.",
+    accepted: ["maintenance", "relationship-oriented", "relationship oriented"],
+    exp: "Benne & Sheats divide roles into task-oriented, maintenance (relationship-oriented), and self-oriented.",
+    courses: ["MCM 201"],
+  },
+  {
+    topic: "Elements & Structure of Group Communication",
+    difficulty: "easy",
+    stem: "A group communication structure in which one person acts as the central hub of all information flow is called ______.",
+    accepted: ["centralization", "centralized", "centralised"],
+    exp: "Centralization routes communication through one hub, unlike decentralized open networks.",
+    courses: ["MCM 201"],
+  },
+  {
+    topic: "Types of Groups",
+    difficulty: "easy",
+    stem: "Small, long-term groups built on close personal relationships and strong emotional ties—such as family or close friends—are ______ groups.",
+    accepted: ["primary", "primary groups"],
+    exp: "Primary groups fulfill social and emotional needs through close personal ties (Tubbs & Moss, 2008).",
+    courses: ["MCM 201"],
   },
 ];
 
@@ -1307,6 +1404,118 @@ function generateParametricFillGap(
       });
     }
 
+    case "MCM 201": {
+      const contexts = [
+        "a newsroom editorial team",
+        "a campus radio production crew",
+        "an advertising pitch group",
+        "a PR crisis committee",
+        "a documentary film unit",
+        "a 200-level Mass Comm study circle",
+        "a community media NGO",
+        "a faculty editorial board",
+        "an investigative reporting desk",
+        "a corporate communications team",
+      ];
+      const ctx = contexts[randInt(rng, 0, contexts.length - 1)];
+      const m = index % 6;
+      if (m === 0) {
+        const members = randInt(rng, 5, 39);
+        const minVotes = Math.floor(members / 2) + 1;
+        return buildFillGap({
+          topic: "Decision Making & Decision Rules",
+          difficulty: "easy",
+          stem: `Using the Majority Rule, ${ctx} with ${members} voting members needs at least ______ votes to pass a proposal.`,
+          acceptedAnswers: [`${minVotes}`, `${minVotes} votes`],
+          numericAnswer: { value: minVotes, tolerance: 0.01, unitAliases: ["votes", "vote"] },
+          explanation: `Majority Rule requires more than half: floor(${members}/2) + 1 = ${minVotes} votes.`,
+        });
+      }
+      if (m === 1) {
+        const totalWeeks = randInt(rng, 2, 18) * 2;
+        const mid = totalWeeks / 2;
+        return buildFillGap({
+          topic: "Group Formation & Development Models",
+          difficulty: "easy",
+          stem: `Under Gersick's Punctuated Equilibrium Model, ${ctx} on a ${totalWeeks}-week deadline typically undergoes its Midpoint Transition at Week ______.`,
+          acceptedAnswers: [`${mid}`, `week ${mid}`],
+          numericAnswer: { value: mid, tolerance: 0.01 },
+          explanation: `Gersick's Midpoint Transition occurs halfway through the timeline (${totalWeeks}/2 = Week ${mid}).`,
+        });
+      }
+      if (m === 2) {
+        const conflictItems: [string, string[], string][] = [
+          ["goals, content, or best strategic solution", ["task", "task conflict"], "Disagreements about work content, goals, or strategy are Task Conflict."],
+          ["emotions, personality clashes, or interpersonal tension", ["relationship", "relationship conflict"], "Emotional or personality clashes constitute Relationship Conflict."],
+          ["who leads a task or how responsibilities and timelines are divided", ["process", "process conflict"], "Disagreements over roles, timelines, and dividing work are Process Conflict."],
+          ["deeply held ethical beliefs or cultural convictions", ["value", "value conflict"], "Clashes rooted in ethics, beliefs, or cultural values are Value Conflict."],
+          ["scarce resources, unclear roles, or organizational hierarchy", ["structural", "structural conflict"], "Organizational resource limits, unclear roles, or hierarchy trigger Structural Conflict."],
+        ];
+        const [cue, ans, exp] = conflictItems[randInt(rng, 0, conflictItems.length - 1)];
+        return buildFillGap({
+          topic: "Conflict in Group Communication",
+          difficulty: "medium",
+          stem: `In ${ctx}, a disagreement centered on ${cue} is classified as ______ conflict.`,
+          acceptedAnswers: ans,
+          explanation: exp,
+        });
+      }
+      if (m === 3) {
+        const styleItems: [string, string[], string][] = [
+          ["withdrawing from a trivial issue or letting heated emotions cool down", ["avoiding", "avoid"], "Avoiding withdraws from the conflict temporarily or on trivial matters."],
+          ["yielding to preserve group harmony and relationships", ["accommodating", "yielding", "accommodate"], "Accommodating (yielding) prioritizes relationship harmony over winning the point."],
+          ["using authority in an emergency or to defend core principles", ["competing", "forcing", "compete"], "Competing (forcing) asserts authority to prevail in emergencies or principle defenses."],
+          ["each party conceding part of its demands for a quick temporary fix", ["compromising", "compromise"], "Compromising seeks a quick middle ground where both sides give up part of their demands."],
+          ["working together on a complex issue to achieve a win-win solution", ["collaborating", "problem-solving", "collaborate"], "Collaborating (problem-solving) pursues creative win-win solutions."],
+        ];
+        const [cue, ans, exp] = styleItems[randInt(rng, 0, styleItems.length - 1)];
+        return buildFillGap({
+          topic: "Conflict Management (Thomas–Kilmann Model)",
+          difficulty: "medium",
+          stem: `In ${ctx}, the Thomas–Kilmann conflict style of ${cue} is called ______.`,
+          acceptedAnswers: ans,
+          explanation: exp,
+        });
+      }
+      if (m === 4) {
+        const stageItems: [string, string[], string][] = [
+          ["Tuckman stage where members introduce themselves while roles remain unclear", ["forming"], "Forming is Tuckman's initial exploratory stage."],
+          ["Tuckman stage marked by power struggles, competition for roles, and conflict", ["storming"], "Storming involves opinion clashes and authority challenges."],
+          ["Tuckman stage where rules are agreed upon and cohesion deepens", ["norming"], "Norming builds rules, trust, and shared norms."],
+          ["Tuckman stage where roles are clear and the group is fully functional and productive", ["performing"], "Performing is the peak functional and productive stage."],
+          ["Tuckman stage where tasks conclude and members separate formally and emotionally", ["adjourning"], "Adjourning occurs when the group disbands after completing goals."],
+          ["Fisher phase where consensus begins forming after debate", ["emergence"], "Fisher's 4 phases are Orientation, Conflict, Emergence, Reinforcement."],
+          ["Fisher final phase where the decision is supported and acted upon", ["reinforcement"], "Reinforcement consolidates and acts on the group's decision."],
+          ["Tubbs phase that concludes the small-group sequence after consensus", ["closure"], "Tubbs' 4 phases are Orientation, Conflict, Consensus, and Closure."],
+        ];
+        const [cue, ans, exp] = stageItems[randInt(rng, 0, stageItems.length - 1)];
+        return buildFillGap({
+          topic: "Group Formation & Development Models",
+          difficulty: "medium",
+          stem: `Within ${ctx}, the ${cue} is known as ______.`,
+          acceptedAnswers: ans,
+          explanation: exp,
+        });
+      }
+      const roleItems: [string, string[], string][] = [
+        ["talks excessively, interrupts others, and imposes opinions", ["dominator", "the dominator"], "The Dominator monopolizes discussion unless redirected with turn-taking rules."],
+        ["rarely speaks and avoids eye contact due to shyness or communication anxiety", ["silent", "withdrawn", "silent member", "withdrawn member", "the silent or withdrawn member"], "The Silent or Withdrawn Member benefits from gentle questions and pair work."],
+        ["frequently disagrees with hostile language and personal attacks", ["aggressive", "argumentative", "aggressive member", "argumentative member"], "The Aggressive/Argumentative Member must be refocused onto issues rather than personalities."],
+        ["questions assumptions using logic and evidence to prevent groupthink", ["critic", "evaluator", "the critic", "the evaluator", "critic or evaluator"], "The Critic or Evaluator guards against groupthink when paired with solution-building."],
+        ["promotes harmony, mediates conflict, and supports positive group climate", ["socializer", "harmonizer", "the socializer", "the harmonizer"], "The Socializer (Harmonizer) performs a vital maintenance role."],
+        ["focuses on personal gain and seeks attention while ignoring group goals", ["self-centered", "self centered", "self-centered member"], "The Self-Centered Member requires reinforced shared goals and structured roles."],
+        ["produces innovative ideas and focuses on creative possibilities", ["idea generator", "creative member", "the idea generator"], "The Idea Generator drives creativity and benefits from balancing ideas with practicality."],
+      ];
+      const [cue, ans, exp] = roleItems[randInt(rng, 0, roleItems.length - 1)];
+      return buildFillGap({
+        topic: "Group Roles & Member Types",
+        difficulty: "easy",
+        stem: `In ${ctx}, a group member who ${cue} is categorized as the ______ member/type.`,
+        acceptedAnswers: ans,
+        explanation: exp,
+      });
+    }
+
     default:
       return buildFillGap({
         topic: "Computing Fundamentals",
@@ -1980,6 +2189,79 @@ function generateParametricApplication(
       });
     }
 
+    case "MCM 201": {
+      const contexts = [
+        "newsroom editorial committee",
+        "campus radio production crew",
+        "advertising agency pitch team",
+        "PR crisis task force",
+        "documentary film unit",
+        "faculty publication board",
+        "community media NGO team",
+        "corporate communications panel",
+      ];
+      const ctx = contexts[randInt(rng, 0, contexts.length - 1)];
+      const m = index % 4;
+      if (m === 0) {
+        const total = randInt(rng, 7, 51);
+        const minMaj = Math.floor(total / 2) + 1;
+        return buildApplication({
+          topic: "Decision Making & Decision Rules",
+          difficulty: "easy",
+          stem: `Decision-Rule Application: A ${total}-member ${ctx} uses the simple Majority Rule to approve a broadcast schedule. Compute the minimum number of affirmative votes required.`,
+          acceptedAnswers: [`${minMaj}`, `${minMaj} votes`],
+          numericAnswer: { value: minMaj, tolerance: 0.01, unitAliases: ["votes", "vote"] },
+          modelAnswer: `floor(${total}/2) + 1 = ${minMaj} votes`,
+          explanation: `Majority Rule requires more than half (>50%) of the ${total} members: ${minMaj} votes.`,
+        });
+      }
+      if (m === 1) {
+        const n = randInt(rng, 3, 20);
+        const links = (n * (n - 1)) / 2;
+        return buildApplication({
+          topic: "Elements & Structure of Group Communication",
+          difficulty: "medium",
+          stem: `Network Complexity Application: A decentralized ${ctx} has ${n} active participants communicating directly with one another. Compute the total number of unique two-way dyadic channels n(n−1)/2.`,
+          acceptedAnswers: [`${links}`, `${links} channels`, `${links} links`],
+          numericAnswer: { value: links, tolerance: 0.01, unitAliases: ["channels", "channel", "links", "link"] },
+          modelAnswer: `${n}(${n} − 1) / 2 = ${links} channels`,
+          explanation: `In a fully connected decentralized group of ${n} members, pairwise links = ${n}(${n - 1})/2 = ${links}.`,
+        });
+      }
+      if (m === 2) {
+        const days = randInt(rng, 5, 30) * 2;
+        const midDay = days / 2;
+        return buildApplication({
+          topic: "Group Formation & Development Models",
+          difficulty: "easy",
+          stem: `Gersick Timeline Application: A temporary ${ctx} is given exactly ${days} days to deliver a campaign. According to Connie Gersick's Punctuated Equilibrium Model, on which day should the Midpoint Transition occur?`,
+          acceptedAnswers: [`${midDay}`, `day ${midDay}`],
+          numericAnswer: { value: midDay, tolerance: 0.01, unitAliases: ["days", "day"] },
+          modelAnswer: `${days} / 2 = Day ${midDay}`,
+          explanation: `Gersick's Midpoint Transition occurs halfway through the group's timeline: ${days} / 2 = Day ${midDay}.`,
+        });
+      }
+      const scenarios: [string, string, string[], string, string][] = [
+        ["Decision Rule Diagnosis", `Applied Scenario: A large ${ctx} of 30 members must quickly vote on a routine meeting time. Which decision rule (consensus, majority, or expert) fits best?`, ["Majority", "Majority rule"], "Majority Rule", "Majority Rule is fast, efficient, and well-suited to large groups making routine or time-sensitive decisions."],
+        ["Decision Rule Diagnosis", `Applied Scenario: A ${ctx} faces a highly technical broadcast licensing compliance question where accuracy matters more than broad participation. Which decision rule (consensus, majority, or expert) fits best?`, ["Expert", "Expert rule", "Expert decision rule"], "Expert Decision Rule", "Expert Decision Rule relies on the member with specialized knowledge when technical accuracy is paramount."],
+        ["Decision Rule Diagnosis", `Applied Scenario: A small ${ctx} with high mutual trust is adopting a binding multi-year editorial charter requiring full buy-in. Which decision rule (consensus, majority, or expert) fits best?`, ["Consensus", "Consensus decision-making", "Consensus rule"], "Consensus Decision-Making", "Consensus secures high commitment and unity for important long-term decisions."],
+        ["Conflict Style Diagnosis", `Applied Scenario: Two editors in a ${ctx} face a complex, long-term workflow problem requiring creativity and full commitment. Which Thomas–Kilmann conflict style fits best?`, ["Collaborating", "Collaborating (Problem-Solving)", "Problem-solving"], "Collaborating", "Collaborating seeks a creative win-win solution for complex, long-term issues."],
+        ["Conflict Style Diagnosis", `Applied Scenario: During a live broadcast emergency, a producer in a ${ctx} must enforce safety and ethics immediately. Which Thomas–Kilmann conflict style is appropriate?`, ["Competing", "Forcing", "Competing (Forcing)"], "Competing (Forcing)", "Competing is appropriate in emergencies or when defending vital principles."],
+        ["Conflict Style Diagnosis", `Applied Scenario: Two members of a ${ctx} clash over a trivial seating preference while tempers are momentarily high. Which Thomas–Kilmann style lets emotions cool down?`, ["Avoiding", "Avoid"], "Avoiding", "Avoiding is useful when the issue is trivial or emotions need time to cool down."],
+      ];
+      const [topic, stem, ans, model, exp] = scenarios[randInt(rng, 0, scenarios.length - 1)];
+      return buildApplication({
+        topic,
+        difficulty: "medium",
+        stem,
+        acceptedAnswers: ans,
+        modelAnswer: model,
+        explanation: exp,
+        placeholder: "Enter the applicable decision rule or conflict style...",
+        hint: "Enter the single best decision rule or Thomas–Kilmann style (e.g. Majority, Consensus, Expert, Collaborating).",
+      });
+    }
+
     default:
       return buildApplication({
         topic: "Applied Problem Solving",
@@ -2215,6 +2497,116 @@ const CURATED_SEQUENCES: OrderingSeed[] = [
     exp: "Discovery → Feasibility → MVP → Launch → Scale.",
     courses: ["ENT 211"],
   },
+  {
+    topic: "Tuckman's Group Formation Stages",
+    difficulty: "easy",
+    stem: "Arrange Bruce Tuckman's five stages of group formation in their proper sequential order (first to final):",
+    steps: [
+      "Forming (exploring purpose, unclear roles)",
+      "Storming (conflict, power struggles, role competition)",
+      "Norming (rules agreed, trust and cohesion grow)",
+      "Performing (fully functional, high productivity)",
+      "Adjourning (tasks conclude, group disbands)",
+    ],
+    exp: "Tuckman's stages progress: Forming → Storming → Norming → Performing → Adjourning.",
+    courses: ["MCM 201"],
+  },
+  {
+    topic: "Fisher's Model of Decision Emergence",
+    difficulty: "easy",
+    stem: "Order the four phases of Fisher's Model of Decision Emergence from first (top) to last (bottom):",
+    steps: [
+      "Orientation (members acquaint and surface the problem)",
+      "Conflict (debate and disagreement over solutions)",
+      "Emergence (consensus begins forming)",
+      "Reinforcement (final decision supported and acted upon)",
+    ],
+    exp: "Fisher's Decision Emergence phases: Orientation → Conflict → Emergence → Reinforcement.",
+    courses: ["MCM 201"],
+  },
+  {
+    topic: "Tubbs' Small Group Theory",
+    difficulty: "easy",
+    stem: "Arrange the four phases of Tubbs' Theory of Small Group Communication in sequence:",
+    steps: [
+      "Orientation",
+      "Conflict",
+      "Consensus",
+      "Closure",
+    ],
+    exp: "Tubbs' 4 phases progress: Orientation → Conflict → Consensus → Closure.",
+    courses: ["MCM 201"],
+  },
+  {
+    topic: "Wheelan's Integrated Model (IMGD)",
+    difficulty: "medium",
+    stem: "Order Susan Wheelan's five stages of the Integrated Model of Group Development (IMGD) from Stage 1 to Stage 5:",
+    steps: [
+      "Stage 1: Dependency and Inclusion",
+      "Stage 2: Counter-dependency and Fight",
+      "Stage 3: Trust and Structure",
+      "Stage 4: Productivity and Work",
+      "Stage 5: Termination",
+    ],
+    exp: "Wheelan IMGD progresses: Dependency & Inclusion → Counter-dependency & Fight → Trust & Structure → Productivity & Work → Termination.",
+    courses: ["MCM 201"],
+  },
+  {
+    topic: "Group Problem Solving",
+    difficulty: "medium",
+    stem: "Arrange the 6 steps of the Standard Group Problem-Solving Model from Step 1 (top) to Step 6 (bottom):",
+    steps: [
+      "Identify and Define the Problem",
+      "Analyze the Problem",
+      "Generate Possible Solutions",
+      "Evaluate and Select the Best Solution",
+      "Implement the Solution",
+      "Follow-Up and Evaluate Results",
+    ],
+    exp: "Standard model: Define → Analyze → Generate Solutions → Evaluate & Select → Implement → Follow-Up & Evaluate.",
+    courses: ["MCM 201"],
+  },
+  {
+    topic: "Gersick's Punctuated Equilibrium",
+    difficulty: "medium",
+    stem: "Order the key developmental sequence in Connie Gersick's Punctuated Equilibrium Model:",
+    steps: [
+      "Initial orientation and setting early norms",
+      "Phase 1 inertia with slow, predictable progress",
+      "Midpoint Transition and reassessment of goals and strategies",
+      "Phase 2 acceleration and rapid reorganization",
+      "Task completion and disbandment",
+    ],
+    exp: "Gersick's model moves: Early norms → Phase 1 inertia → Midpoint Transition → Phase 2 acceleration → Completion.",
+    courses: ["MCM 201"],
+  },
+  {
+    topic: "McGrath's TIP Theory",
+    difficulty: "medium",
+    stem: "Order Joseph McGrath's four TIP Theory performance modes from initial planning (top) to task completion (bottom):",
+    steps: [
+      "Inception activities (goal setting and direction)",
+      "Problem-solving activities (generating solutions)",
+      "Conflict resolution activities (managing disagreements)",
+      "Execution activities (completing tasks efficiently)",
+    ],
+    exp: "McGrath's 4 modes (though non-linear in practice) flow logically: Inception → Problem-solving → Conflict resolution → Execution.",
+    courses: ["MCM 201"],
+  },
+  {
+    topic: "Functional Theory",
+    difficulty: "medium",
+    stem: "Order the five decision-making functions emphasized by Functional Theory in group communication:",
+    steps: [
+      "Problem analysis",
+      "Goal setting",
+      "Identification of alternatives",
+      "Evaluation of positive and negative consequences",
+      "Selecting the optimal alternative",
+    ],
+    exp: "Functional Theory tracks: Problem analysis → Goal setting → Identify alternatives → Evaluate consequences → Select optimal alternative.",
+    courses: ["MCM 201"],
+  },
 ];
 
 function uniqueSortedInts(rng: () => number, count: number, min: number, max: number): number[] {
@@ -2410,6 +2802,54 @@ function generateParametricOrdering(
         stem: "Order these link transmission rates ({ITEMS}) from SLOWEST (top) to FASTEST (bottom):",
         orderedSteps: sorted,
         explanation: `Ascending throughput rates: ${sorted.join(" < ")}.`,
+        rng,
+      });
+    }
+
+    case "MCM 201": {
+      const mcmContexts = [
+        "a newsroom team",
+        "a PR crisis committee",
+        "a radio crew",
+        "an ad pitch group",
+        "a documentary team",
+        "a study circle",
+        "a community media NGO",
+        "an editorial board",
+      ];
+      const ctx = mcmContexts[randInt(rng, 0, mcmContexts.length - 1)];
+      const m = index % 3;
+      if (m === 0 && matchingSeqs.length > 0) {
+        const pick = matchingSeqs[randInt(rng, 0, matchingSeqs.length - 1)];
+        return buildOrdering({
+          topic: pick.topic,
+          difficulty: pick.difficulty,
+          stem: `Context (${ctx}): ${pick.stem}`,
+          orderedSteps: pick.steps,
+          explanation: pick.exp,
+          rng,
+        });
+      }
+      if (m === 1) {
+        const startWeeks = uniqueSortedInts(rng, 4, 2, 24).map((w) => w * 2);
+        const ordered = startWeeks.map((w) => `${w}-week project (Midpoint at Week ${w / 2})`);
+        return buildOrdering({
+          topic: "Gersick's Punctuated Equilibrium",
+          difficulty: "easy",
+          stem: `Arrange these temporary ${ctx} timelines ({ITEMS}) from EARLIEST Midpoint Transition (top) to LATEST Midpoint Transition (bottom):`,
+          orderedSteps: ordered,
+          explanation: `Midpoint Transition scales as half of total project duration: ${ordered.join(" → ")}.`,
+          rng,
+        });
+      }
+      const sizes = uniqueSortedInts(rng, 5, 3, 45);
+      const ordered = sizes.map((n) => `${n}-member group (Majority = ${Math.floor(n / 2) + 1})`);
+      return buildOrdering({
+        topic: "Decision Rules & Group Size",
+        difficulty: "easy",
+        stem: `Order these ${ctx} sizes ({ITEMS}) from SMALLEST majority threshold (top) to LARGEST majority threshold (bottom):`,
+        orderedSteps: ordered,
+        explanation: `Larger groups require higher majority thresholds: ${ordered.join(" < ")}.`,
         rng,
       });
     }
@@ -3034,6 +3474,236 @@ const COURSE_THEORY_CONCEPTS: Record<string, CourseTheorySpec[]> = {
     t("Matrices & Determinants", "Eigenvalues & Eigenvectors (Av = λv)", "A non-zero vector v is an eigenvector of square matrix A if multiplying A·v only scales v by scalar eigenvalue λ (det(A - λI) = 0).", [["Direction invariant under A, solved via det(A-λI)=0", ["scale", "direction", "det", "characteristic", "lambda"]]]),
     t("Matrices & Determinants", "Matrix Multiplication Non-Commutativity", "AB is defined only when columns of A equal rows of B, and in general AB ≠ BA even when both square products exist.", [["Inner dimensions must match & order matters (AB != BA)", ["dimension", "row", "column", "not commutative"]]]),
     t("Engineering Integral Calculus", "Proper vs Improper Definite Integrals", "An improper integral either integrates to ±∞ on an unbounded interval or integrates over a vertical asymptote inside [a,b], evaluated by taking limits of finite sub-integrals.", [["Unbounded domain or integrand singularity solved via limit", ["infinity", "limit", "converge", "asymptote", "unbounded"]]]),
+  ],
+  "MCM 201": [
+    t(
+      "Nature & Definition of Group Communication",
+      "Definition of Group Communication vs Interpersonal and Public Speaking",
+      "Group communication is the exchange of verbal and nonverbal messages among three or more individuals who share a common purpose and influence one another (Tubbs, 1995). It differs from interpersonal communication (one-to-one) and public speaking (one-to-many) because the group acts simultaneously as both communicator and audience.",
+      [
+        ["Three or more individuals sharing a common purpose and mutual influence", ["three", "3", "common purpose", "shared goal", "influence"]],
+        ["Differs from one-to-one interpersonal and one-to-many public speaking", ["interpersonal", "public speaking", "communicator", "audience"]],
+      ],
+      {
+        stem: "Define Group Communication (citing Tubbs, 1995) and explain how it differs from interpersonal communication and public speaking.",
+      },
+    ),
+    t(
+      "Elements & Structure of Group Communication",
+      "Six Key Elements of Group Communication",
+      "The six core elements are: (1) Participants (senders/receivers), (2) Messages (content), (3) Channels/Media (face-to-face, email, video, messaging), (4) Feedback (verbal and nonverbal responses), (5) Noise/Barriers (physical, semantic, psychological, cultural), and (6) Context (time, place, culture, power relations).",
+      [],
+      {
+        stem: "List any 5 of the 6 core elements/features of Group Communication studied in UIL-MCM 201.",
+        examples: [
+          ["Participants (senders/receivers)", ["participant", "sender", "receiver"]],
+          ["Messages (content)", ["message", "content"]],
+          ["Channels / Media", ["channel", "media", "medium"]],
+          ["Feedback (verbal/nonverbal)", ["feedback", "response"]],
+          ["Noise / Barriers", ["noise", "barrier"]],
+          ["Context (time, place, culture, power)", ["context", "environment"]],
+        ],
+        minExamples: 5,
+      },
+    ),
+    t(
+      "Elements & Structure of Group Communication",
+      "Centralized vs Decentralized Group Communication Structures",
+      "In a centralized structure, one person acts as the communication hub controlling information flow (useful for speed/hierarchy), whereas in a decentralized structure, members interact more equally in open discussion, improving morale and shared ownership.",
+      [
+        ["Centralized: one person serves as hub", ["centraliz", "hub", "one person", "leader"]],
+        ["Decentralized: equal open discussion among members", ["decentraliz", "equal", "open", "participat"]],
+      ],
+      {
+        stem: "Distinguish between centralized and decentralized internal communication structures in groups.",
+      },
+    ),
+    t(
+      "Theoretical Paradigms & Models",
+      "Systems Theory vs Functional Theory in Group Communication",
+      "Systems Theory views a group as an open system of interdependent inputs (resources, member attributes), processes (interaction), and outputs (decisions) where changing one part affects the whole. Functional Theory judges communication by how well it performs task functions: problem analysis, goal setting, identifying alternatives, evaluating consequences, and choosing the optimal option.",
+      [
+        ["Systems Theory: interdependent inputs, processes, and outputs", ["system", "input", "process", "output", "interdepend"]],
+        ["Functional Theory: problem analysis, alternatives, consequences, optimal choice", ["functional", "problem analysis", "alternative", "consequence", "optimal"]],
+      ],
+      {
+        stem: "Compare Systems Theory and Functional Theory as paradigms for analyzing group communication.",
+      },
+    ),
+    t(
+      "Theoretical Paradigms & Models",
+      "Symbolic Convergence Theory (SCT) & Structuration Theory",
+      "Ernest Bormann's Symbolic Convergence Theory (SCT) proposes that sharing 'fantasy themes', narratives, and stories creates a shared consciousness and sense of 'we' that builds cohesion. Anthony Giddens' Structuration Theory holds that communication both creates and is constrained by social structure (rules and norms).",
+      [
+        ["SCT (Bormann): fantasy themes/stories create shared consciousness and cohesion", ["bormann", "fantasy", "story", "narrative", "cohesion", "we"]],
+        ["Structuration (Giddens): communication creates and is constrained by norms/rules", ["giddens", "structuration", "norm", "rule", "constrain"]],
+      ],
+      {
+        stem: "Explain Ernest Bormann's Symbolic Convergence Theory (SCT) and Anthony Giddens' Structuration Theory in group communication.",
+      },
+    ),
+    t(
+      "Theoretical Paradigms & Models",
+      "Fisher's Model vs Poole's Multiple Sequence Model",
+      "Fisher's Model proposes four linear phases of decision emergence: Orientation, Conflict, Emergence, and Reinforcement. Poole's Multiple Sequence Model rejects strict linearity, arguing groups weave across task, relational, and topical communication tracks punctuated by breakpoints where direction shifts.",
+      [
+        ["Fisher's 4 linear phases (Orientation, Conflict, Emergence, Reinforcement)", ["orientation", "conflict", "emergence", "reinforcement"]],
+        ["Poole's non-linear tracks (task, relational, topical) and breakpoints", ["track", "task", "relational", "topical", "breakpoint", "linear"]],
+      ],
+      {
+        stem: "Compare Fisher's Model of Decision Emergence with Poole's Multiple Sequence Model.",
+      },
+    ),
+    t(
+      "Group Formation & Development Models",
+      "Tuckman's Five Stages of Group Formation",
+      "Bruce Tuckman's five stages are: (1) Forming (members gather, explore purpose, roles unclear), (2) Storming (power struggles, competing opinions/roles), (3) Norming (rules established, cooperation and trust grow), (4) Performing (fully functional, well-defined roles, high productivity), and (5) Adjourning (tasks conclude and group disbands).",
+      [],
+      {
+        stem: "List and briefly describe all 5 stages of Bruce Tuckman's Group Formation model.",
+        examples: [
+          ["Forming (initial gathering, unclear roles)", ["forming"]],
+          ["Storming (conflict, power struggles)", ["storming"]],
+          ["Norming (rules, norms, cohesion)", ["norming"]],
+          ["Performing (fully functional, high productivity)", ["performing"]],
+          ["Adjourning (disbanding after task completion)", ["adjourning"]],
+        ],
+        minExamples: 5,
+      },
+    ),
+    t(
+      "Group Formation & Development Models",
+      "Tuckman's Model vs Gersick's Punctuated Equilibrium Model",
+      "Tuckman models group development as gradual, linear interpersonal stages suited to long-term ongoing groups. Connie Gersick's Punctuated Equilibrium Model (1988, 1991) models temporary deadline-driven project groups as two phases—Phase 1 inertia followed by a sudden Midpoint Transition halfway through the timeline and Phase 2 acceleration toward completion.",
+      [
+        ["Tuckman: gradual linear stages for ongoing/long-term groups", ["tuckman", "linear", "gradual", "stage", "long term"]],
+        ["Gersick: two phases + sudden midpoint transition for temporary deadline groups", ["gersick", "midpoint", "inertia", "temporary", "deadline", "sudden"]],
+      ],
+      {
+        stem: "Compare Bruce Tuckman's stage model with Connie Gersick's Punctuated Equilibrium Model.",
+      },
+    ),
+    t(
+      "Group Formation & Development Models",
+      "Wheelan's IMGD & McGrath's TIP Theory",
+      "Susan Wheelan's Integrated Model of Group Development (IMGD) refines Tuckman empirically into Dependency & Inclusion, Counter-dependency & Fight, Trust & Structure, Productivity & Work (only Stage 4 achieves true high performance), and Termination. Joseph McGrath's TIP Theory is cyclical and task-driven, spanning three domains (production, well-being, member support) and four non-linear modes (inception, problem-solving, conflict resolution, execution).",
+      [
+        ["Wheelan IMGD: 4 core stages + termination, Stage 4 high productivity", ["wheelan", "dependency", "counter", "trust", "productivity"]],
+        ["McGrath TIP: task-driven cyclical modes (inception, problem-solving, conflict resolution, execution)", ["mcgrath", "tip", "inception", "execution", "production", "well being"]],
+      ],
+      {
+        stem: "Outline Susan Wheelan's Integrated Model of Group Development (IMGD) and Joseph McGrath's TIP Theory.",
+      },
+    ),
+    t(
+      "Conflict in Group Communication",
+      "Five Types of Conflict in Group Communication",
+      "The 5 conflict types are: (1) Task Conflict (disagreements over content, goals, or procedures—often beneficial), (2) Relationship Conflict (emotional/personality clashes—usually harmful), (3) Process Conflict (how work is divided, roles, timelines), (4) Value Conflict (deeply held ethical/cultural beliefs), and (5) Structural Conflict (organizational resource limits, unclear roles, hierarchy).",
+      [],
+      {
+        stem: "List all 5 types of conflict identified in UIL-MCM 201 Group Communication.",
+        examples: [
+          ["Task Conflict", ["task"]],
+          ["Relationship Conflict", ["relationship", "interpersonal"]],
+          ["Process Conflict", ["process"]],
+          ["Value Conflict", ["value", "ethics", "belief"]],
+          ["Structural Conflict", ["structural", "hierarchy", "resource"]],
+        ],
+        minExamples: 5,
+      },
+    ),
+    t(
+      "Conflict Management (Thomas–Kilmann Model)",
+      "Thomas–Kilmann Conflict Management Styles",
+      "The five styles in the Thomas–Kilmann Model are Avoiding (withdrawing on trivial issues), Accommodating/Yielding (preserving relationships), Competing/Forcing (using authority in emergencies), Compromising (quick middle-ground concessions), and Collaborating/Problem-Solving (win-win creative integration).",
+      [],
+      {
+        stem: "List all 5 conflict management styles in the Thomas–Kilmann Model.",
+        examples: [
+          ["Avoiding", ["avoid"]],
+          ["Accommodating (Yielding)", ["accommodat", "yield"]],
+          ["Competing (Forcing)", ["compet", "forc"]],
+          ["Compromising", ["compromis"]],
+          ["Collaborating (Problem-Solving)", ["collaborat", "problem solving"]],
+        ],
+        minExamples: 5,
+      },
+    ),
+    t(
+      "Decision Making & Decision Rules",
+      "Consensus vs Majority vs Expert Decision Rules",
+      "Consensus requires all members to agree/support the decision (high commitment, but time-consuming and risks groupthink). Majority Rule passes with >50% votes (fast and democratic for large/routine decisions, though minorities may feel ignored). Expert Rule delegates to the most knowledgeable member (accurate and fast on technical issues, but risks overreliance and exclusion).",
+      [
+        ["Consensus: unanimous support, high commitment, groupthink/time risk", ["consensus", "all member", "commitment", "groupthink"]],
+        ["Majority: >50% vote, fast/democratic, minority ignored", ["majority", "half", "vote", "minority", "fast"]],
+        ["Expert: most knowledgeable member decides, technical accuracy, exclusion risk", ["expert", "knowledge", "technical", "exclud"]],
+      ],
+      {
+        stem: "Compare Consensus, Majority Rule, and Expert Decision Rule in group decision-making, noting one advantage and one disadvantage of each.",
+      },
+    ),
+    t(
+      "Group Problem Solving",
+      "Six Steps of the Standard Group Problem-Solving Model",
+      "Step 1: Identify and Define the Problem; Step 2: Analyze the Problem; Step 3: Generate Possible Solutions; Step 4: Evaluate and Select the Best Solution; Step 5: Implement the Solution; Step 6: Follow-Up and Evaluate Results.",
+      [],
+      {
+        stem: "List all 6 steps of the Standard Group Problem-Solving Model in order.",
+        examples: [
+          ["Identify and Define the Problem", ["identify", "define"]],
+          ["Analyze the Problem", ["analyze", "analyse"]],
+          ["Generate Possible Solutions (Brainstorming)", ["generate", "brainstorm", "possible solution"]],
+          ["Evaluate and Select the Best Solution", ["evaluate", "select", "best solution"]],
+          ["Implement the Solution", ["implement"]],
+          ["Follow-Up and Evaluate Results", ["follow up", "monitor", "evaluate result"]],
+        ],
+        minExamples: 6,
+      },
+    ),
+    t(
+      "Group Roles & Member Types",
+      "Benne & Sheats' Group Role Categories and Handling Difficult Members",
+      "Benne & Sheats (1948) classify group roles into task-oriented, maintenance (relationship-oriented), and self-oriented (individualistic) roles. Handling difficult members includes redirecting Dominators with turn-taking rules, inviting Silent members via gentle direct questions or pair work, refocusing Aggressive members onto issues rather than personalities, and pairing Critics' feedback with solution-building.",
+      [
+        ["Three role categories: task, maintenance, self-oriented", ["task", "maintenance", "self oriented", "individualistic"]],
+        ["Constructive handling strategies (turn-taking, gentle questions, issue focus)", ["dominator", "silent", "aggressive", "critic", "redirect", "turn taking", "issue"]],
+      ],
+      {
+        stem: "State Benne & Sheats' (1948) three categories of group roles and explain how to handle any two challenging member types (e.g., Dominator, Silent, Aggressive, or Self-Centered).",
+      },
+    ),
+    t(
+      "Types of Groups",
+      "Classification of Groups in Communication Studies",
+      "Seven main group types include Primary groups (small, close emotional ties like family), Secondary groups (larger, task-oriented like committees), Formal groups (organizationally defined roles), Informal groups (naturally formed friendships/interests), Task groups (built for one assignment, then disbanding), Learning groups (study groups/workshops), and Self-help/Support groups (mutual encouragement).",
+      [],
+      {
+        stem: "List and briefly characterize any 5 types of groups studied in UIL-MCM 201.",
+        examples: [
+          ["Primary Groups (close emotional ties)", ["primary"]],
+          ["Secondary Groups (larger, task-oriented)", ["secondary"]],
+          ["Formal Groups (organizationally defined)", ["formal"]],
+          ["Informal Groups (natural social ties)", ["informal"]],
+          ["Task Groups (single assignment/problem)", ["task group"]],
+          ["Learning Groups (study/skill development)", ["learning"]],
+          ["Self-help or Support Groups (mutual support)", ["self help", "support"]],
+        ],
+        minExamples: 5,
+      },
+    ),
+    t(
+      "Virtual & Mediated Group Communication",
+      "Synchronous vs Asynchronous Virtual Group Communication, Challenges & Best Practices",
+      "Synchronous communication occurs in real time (video/teleconferencing), whereas asynchronous communication occurs with time delays (email, discussion boards). Challenges include lack of nonverbal social cues, member isolation, and time-zone coordination. Best practices include clear agendas, response-time norms, shared collaborative documents, and periodic check-ins.",
+      [
+        ["Synchronous (real-time video) vs asynchronous (email/boards)", ["synchronous", "asynchronous", "video", "email"]],
+        ["Challenges: lack of social cues, isolation, time zones", ["cue", "isolation", "time zone"]],
+        ["Best practices: agenda, response norms, shared tools, check-ins", ["agenda", "norm", "shared", "check in"]],
+      ],
+      {
+        stem: "Distinguish between synchronous and asynchronous virtual group communication, and state two challenges and two best practices.",
+      },
+    ),
   ],
 };
 
