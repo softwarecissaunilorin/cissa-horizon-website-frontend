@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import gsap from "gsap";
-import { ArrowRight, BookOpen, ChevronDown, Sparkles } from "lucide-react";
+import { ArrowRight, BookOpen, ChevronDown } from "lucide-react";
 
 const HEADLINES = [
     "CISSAite? You belong here.",
@@ -17,7 +17,6 @@ export default function Hero() {
     const containerRef = useRef<HTMLDivElement>(null);
     const subTextRef = useRef<HTMLParagraphElement>(null);
     const btnRef = useRef<HTMLDivElement>(null);
-    const badgeRef = useRef<HTMLDivElement>(null);
 
     // Typewriter State
     const [phraseIndex, setPhraseIndex] = useState(0);
@@ -29,7 +28,7 @@ export default function Hero() {
         setIsMounted(true);
     }, []);
 
-    // Entrance Animation for Badge, Subtitle & Buttons
+    // Entrance Animation for Subtitle & Buttons
     useEffect(() => {
         if (!isMounted) return;
 
@@ -37,22 +36,15 @@ export default function Hero() {
             const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
 
             tl.fromTo(
-                badgeRef.current,
-                { y: 20, opacity: 0 },
-                { y: 0, opacity: 1, duration: 0.8, delay: 0.1 },
-            )
-                .fromTo(
-                    subTextRef.current,
-                    { y: 25, opacity: 0 },
-                    { y: 0, opacity: 1, duration: 0.9 },
-                    "-=0.4",
-                )
-                .fromTo(
-                    btnRef.current,
-                    { y: 25, opacity: 0 },
-                    { y: 0, opacity: 1, duration: 0.9 },
-                    "-=0.6",
-                );
+                subTextRef.current,
+                { y: 25, opacity: 0 },
+                { y: 0, opacity: 1, duration: 0.9, delay: 0.1 },
+            ).fromTo(
+                btnRef.current,
+                { y: 25, opacity: 0 },
+                { y: 0, opacity: 1, duration: 0.9 },
+                "-=0.6",
+            );
         }, containerRef);
 
         return () => ctx.revert();
@@ -112,15 +104,6 @@ export default function Hero() {
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(0,0,0,0.4)_100%)] z-0 pointer-events-none" />
 
                 <div className="relative z-10 w-full max-w-5xl px-5 sm:px-8 pt-28 pb-16 sm:pt-32 sm:pb-20 text-center text-white mx-auto flex flex-col items-center justify-center">
-                    {/* Floating badge */}
-                    <div
-                        ref={badgeRef}
-                        className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs sm:text-sm font-medium text-white/90 backdrop-blur-md mb-4 sm:mb-6 shadow-xs opacity-0"
-                    >
-                        <Sparkles className="h-3.5 w-3.5 text-amber-300 animate-pulse" />
-                        <span>Faculty of CIS • University of Ilorin</span>
-                    </div>
-
                     {/* Headline with Typewriter Typing Effect */}
                     <div className="min-h-[5.5rem] sm:min-h-[7.5rem] md:min-h-[9.5rem] lg:min-h-[11rem] flex items-center justify-center mb-4 sm:mb-6">
                         <h1

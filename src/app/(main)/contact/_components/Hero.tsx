@@ -2,12 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { MessageCircle } from "lucide-react";
 
 export default function Hero() {
 	const containerRef = useRef<HTMLDivElement>(null);
 	const subTextRef = useRef<HTMLParagraphElement>(null);
-	const badgeRef = useRef<HTMLDivElement>(null);
 
 	const [headlineText, setHeadlineText] = useState(
 		"We're closer than you think.",
@@ -46,23 +44,18 @@ export default function Hero() {
 		const ctx = gsap.context(() => {
 			const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
 
-			tl.fromTo(
-				badgeRef.current,
-				{ y: 20, opacity: 0 },
-				{ y: 0, opacity: 1, duration: 0.8, delay: 0.1 },
-			)
-				.to(".word-anim", {
-					y: 0,
-					opacity: 1,
-					stagger: headlineStagger,
-					duration: headlineDuration,
-				}, "-=0.5")
-				.fromTo(
-					subTextRef.current,
-					{ y: 25, opacity: 0 },
-					{ y: 0, opacity: 1, duration: 0.9 },
-					"-=0.7",
-				);
+			tl.to(".word-anim", {
+				y: 0,
+				opacity: 1,
+				stagger: headlineStagger,
+				duration: headlineDuration,
+				delay: 0.1,
+			}).fromTo(
+				subTextRef.current,
+				{ y: 25, opacity: 0 },
+				{ y: 0, opacity: 1, duration: 0.9 },
+				"-=0.7",
+			);
 		}, containerRef);
 
 		return () => ctx.revert();
@@ -83,14 +76,6 @@ export default function Hero() {
 				<div className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/60 to-black/85 z-0" />
 
 				<div className="relative z-10 w-full max-w-4xl px-5 sm:px-8 pt-24 pb-16 sm:pt-28 sm:pb-20 text-center text-white mx-auto flex flex-col items-center justify-center">
-					<div
-						ref={badgeRef}
-						className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs sm:text-sm font-medium text-white/90 backdrop-blur-md mb-4 sm:mb-6 shadow-xs opacity-0"
-					>
-						<MessageCircle className="h-3.5 w-3.5 text-amber-300" />
-						<span>Get in Touch</span>
-					</div>
-
 					<h1 className="font-bold text-3xl sm:text-5xl md:text-7xl lg:text-8xl leading-[1.1] md:leading-[1.04] tracking-tight mb-4 sm:mb-6 max-w-4xl mx-auto">
 						{headlineText.split(" ").map((word, index) => (
 							<span
