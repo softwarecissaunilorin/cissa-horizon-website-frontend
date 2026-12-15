@@ -106,7 +106,7 @@ export default function Footer() {
                         </Link>
 
                         <p className="text-xs sm:text-sm leading-relaxed text-white/70 max-w-sm">
-                            The official student association representing students across Computer Science, Information & Communication Science, Library & Information Science, Mass Communication, Telecommunication Science, and Cybersecurity.
+                            The official student association representing students across Computer Science, Information Technology, Library & Information Science, Mass Communication, Telecommunication Science, and Cybersecurity.
                         </p>
                     </div>
 
@@ -143,7 +143,7 @@ export default function Footer() {
                             </li>
                             <li>
                                 <Link className="text-white/70 hover:text-white transition-colors" href="/cbt">
-                                    CBT Portal
+                                    CBT
                                 </Link>
                             </li>
                             <li>

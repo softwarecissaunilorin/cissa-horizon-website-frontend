@@ -284,13 +284,8 @@ export default function Navbar() {
                                                         <Icon className="h-5 w-5" />
                                                     </div>
                                                     <div className="text-left">
-                                                        <div className="text-base leading-tight flex items-center gap-2">
+                                                        <div className="text-base leading-tight">
                                                             <span>{link.label}</span>
-                                                            {isCbt && !isActive && (
-                                                                <span className="rounded-full border border-white/50 bg-white/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
-                                                                    Portal
-                                                                </span>
-                                                            )}
                                                         </div>
                                                         <div
                                                             className={`text-xs ${

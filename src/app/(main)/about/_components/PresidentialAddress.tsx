@@ -55,7 +55,7 @@ export default function PresidentialAddress() {
 								</p>
 
 								<p>
-									CISSA is more than an association—it is a thriving ecosystem brought together across diverse disciplines: Computer Science, Information & Communication Science, Library & Information Science, Mass Communication, Telecommunication Science, and Cybersecurity. In that intellectual diversity lies our formidable strength. We are creators, problem-solvers, storytellers, system architects, and future-makers.
+									CISSA is more than an association—it is a thriving ecosystem brought together across diverse disciplines: Computer Science, Information Technology, Library & Information Science, Mass Communication, Telecommunication Science, and Cybersecurity. In that intellectual diversity lies our formidable strength. We are creators, problem-solvers, storytellers, system architects, and future-makers.
 								</p>
 
 								<p>
