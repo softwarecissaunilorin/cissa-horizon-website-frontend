@@ -95,10 +95,10 @@ export default function Navbar() {
                 }`}
             >
                 <header
-                    className={`flex items-center justify-between gap-4 rounded-full border px-3.5 py-2 sm:px-5 sm:py-2.5 transition-all duration-300 backdrop-blur-xl backdrop-saturate-150 ${
+                    className={`flex items-center justify-between gap-4 rounded-full border px-3.5 py-2 sm:px-5 sm:py-2.5 transition-all duration-300 backdrop-blur-2xl backdrop-saturate-150 ${
                         isScrolled
-                            ? "border-white/60 bg-gradient-to-r from-[#faf9f7]/55 via-[#edeae4]/52 to-[#e3dfd7]/55 shadow-[0_12px_34px_rgba(18,14,10,0.18),inset_0_1px_0_rgba(255,255,255,0.75)]"
-                            : "border-white/50 bg-gradient-to-r from-[#faf9f7]/50 via-[#ece8e1]/48 to-[#e1dcd3]/50 shadow-[0_8px_28px_rgba(18,14,10,0.14),inset_0_1px_0_rgba(255,255,255,0.7)]"
+                            ? "border-white/45 bg-gradient-to-r from-[#faf9f7]/35 via-[#edeae4]/30 to-[#e3dfd7]/35 shadow-[0_12px_34px_rgba(18,14,10,0.14),inset_0_1px_0_rgba(255,255,255,0.55)]"
+                            : "border-white/50 bg-gradient-to-r from-[#faf9f7]/45 via-[#ece8e1]/40 to-[#e1dcd3]/45 shadow-[0_8px_28px_rgba(18,14,10,0.12),inset_0_1px_0_rgba(255,255,255,0.65)]"
                     }`}
                 >
                     <Link

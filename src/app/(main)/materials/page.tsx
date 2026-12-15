@@ -60,67 +60,81 @@ export default function MaterialsPage() {
 
                     <section
                         aria-label="Filter materials"
-                        className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
+                        className="flex flex-col gap-2.5 lg:flex-row lg:items-center lg:gap-3"
                     >
-                        <label className="input input-bordered flex items-center gap-2 sm:col-span-2 lg:col-span-1">
-                            <Search className="h-4 w-4 opacity-60" aria-hidden="true" />
+                        <label className="input input-bordered flex h-12 w-full items-center gap-2.5 rounded-2xl border-base-300 bg-base-100 px-4 shadow-xs lg:flex-1">
+                            <Search className="h-4 w-4 shrink-0 text-base-content/55" aria-hidden="true" />
                             <input
                                 type="search"
-                                className="grow"
-                                placeholder="Search course code or file name"
+                                className="grow text-base sm:text-sm placeholder:text-base-content/45"
+                                placeholder="Search course code or file name (e.g. COS 101)"
                                 value={search}
                                 onChange={(e) => setSearch(e.target.value)}
                             />
                         </label>
 
-                        <select
-                            className="select select-bordered"
-                            aria-label="Level"
-                            value={level}
-                            onChange={(e) => setLevel(e.target.value as LevelType | "")}
-                        >
-                            <option value="">All levels</option>
-                            {LEVELS.map((l) => (
-                                <option key={l} value={l}>
-                                    {l} Level
-                                </option>
-                            ))}
-                        </select>
+                        <div className="grid w-full grid-cols-3 gap-1.5 rounded-2xl border border-base-300 bg-base-200/70 p-1.5 shadow-xs lg:w-auto lg:shrink-0 lg:rounded-full lg:px-2">
+                            <select
+                                className={`select select-sm h-10 min-h-10 w-full rounded-full border ps-2.5 pe-6 sm:ps-3 sm:pe-7 text-xs font-medium transition-all ${
+                                    department
+                                        ? "border-primary/60 bg-primary/10 text-primary font-semibold"
+                                        : "border-base-300 bg-base-100 text-base-content"
+                                }`}
+                                aria-label="Department"
+                                value={department}
+                                onChange={(e) => setDepartment(e.target.value as DepartmentType | "")}
+                            >
+                                <option value="">All Depts</option>
+                                {DEPARTMENTS.map((d) => (
+                                    <option key={d} value={d}>
+                                        {d}
+                                    </option>
+                                ))}
+                            </select>
 
-                        <select
-                            className="select select-bordered"
-                            aria-label="Semester"
-                            value={semester}
-                            onChange={(e) => setSemester(e.target.value as SemesterType | "")}
-                        >
-                            <option value="">All semesters</option>
-                            {SEMESTERS.map((s) => (
-                                <option key={s.value} value={s.value}>
-                                    {s.label}
-                                </option>
-                            ))}
-                        </select>
+                            <select
+                                className={`select select-sm h-10 min-h-10 w-full rounded-full border ps-2.5 pe-6 sm:ps-3 sm:pe-7 text-xs font-medium transition-all ${
+                                    level
+                                        ? "border-primary/60 bg-primary/10 text-primary font-semibold"
+                                        : "border-base-300 bg-base-100 text-base-content"
+                                }`}
+                                aria-label="Level"
+                                value={level}
+                                onChange={(e) => setLevel(e.target.value as LevelType | "")}
+                            >
+                                <option value="">All Levels</option>
+                                {LEVELS.map((l) => (
+                                    <option key={l} value={l}>
+                                        {l}L
+                                    </option>
+                                ))}
+                            </select>
 
-                        <select
-                            className="select select-bordered"
-                            aria-label="Department"
-                            value={department}
-                            onChange={(e) => setDepartment(e.target.value as DepartmentType | "")}
-                        >
-                            <option value="">All departments</option>
-                            {DEPARTMENTS.map((d) => (
-                                <option key={d} value={d}>
-                                    {d}
-                                </option>
-                            ))}
-                        </select>
+                            <select
+                                className={`select select-sm h-10 min-h-10 w-full rounded-full border ps-2.5 pe-6 sm:ps-3 sm:pe-7 text-xs font-medium transition-all ${
+                                    semester
+                                        ? "border-primary/60 bg-primary/10 text-primary font-semibold"
+                                        : "border-base-300 bg-base-100 text-base-content"
+                                }`}
+                                aria-label="Semester"
+                                value={semester}
+                                onChange={(e) => setSemester(e.target.value as SemesterType | "")}
+                            >
+                                <option value="">All Sem.</option>
+                                {SEMESTERS.map((s) => (
+                                    <option key={s.value} value={s.value}>
+                                        {s.label}
+                                    </option>
+                                ))}
+                            </select>
+                        </div>
                     </section>
 
                     {filtered.length === 0 ? (
-                        <div className="flex min-h-56 items-center justify-center text-center text-base-content/60">
+                        <div className="flex min-h-56 items-center justify-center rounded-3xl border border-dashed border-base-300 bg-base-200/40 text-center text-sm text-base-content/60">
                             {MATERIALS.length === 0
                                 ? "No materials have been added yet."
-                                : "No courses match your search."}
+                                : "No courses match your filters."}
                         </div>
                     ) : (
                         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
