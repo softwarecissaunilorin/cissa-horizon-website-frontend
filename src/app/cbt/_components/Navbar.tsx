@@ -72,15 +72,15 @@ export default function Navbar() {
           <header
             className={`flex items-center justify-between gap-2 sm:gap-4 rounded-full border px-3 py-2 sm:px-5 sm:py-2.5 transition-all duration-300 ${
               isScrolled
-                ? "border-white/20 bg-gradient-to-r from-[#160e07]/95 via-[#2b1a0c]/95 to-[#1a1008]/95 shadow-[0_14px_38px_rgba(16,10,4,0.38),inset_0_1px_0_rgba(255,255,255,0.16)] backdrop-blur-2xl"
-                : "border-white/15 bg-gradient-to-r from-[#1a1109]/88 via-[#2e1c0d]/86 to-[#1d1209]/88 shadow-[0_10px_30px_rgba(16,10,4,0.28),inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-xl"
+                ? "border-stone-300/85 bg-gradient-to-r from-[#faf9f7]/96 via-[#edeae4]/95 to-[#e3dfd7]/96 shadow-[0_12px_34px_rgba(24,20,16,0.14),inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-2xl"
+                : "border-white/70 bg-gradient-to-r from-[#faf9f7]/88 via-[#ece8e1]/86 to-[#e1dcd3]/88 shadow-[0_8px_28px_rgba(24,20,16,0.12),inset_0_1px_0_rgba(255,255,255,0.85)] backdrop-blur-xl"
             }`}
           >
             <Link
               href="/cbt"
               className="group flex min-w-0 items-center gap-2.5 sm:gap-3 transition-transform duration-200 active:scale-95"
             >
-              <div className="relative h-9 w-9 sm:h-10 sm:w-10 shrink-0 overflow-hidden rounded-full ring-2 ring-amber-400/35 transition-all duration-300 group-hover:ring-amber-300/65 group-hover:scale-105">
+              <div className="relative h-9 w-9 sm:h-10 sm:w-10 shrink-0 overflow-hidden rounded-full ring-2 ring-[#8c4c0b]/25 transition-all duration-300 group-hover:ring-[#8c4c0b]/50 group-hover:scale-105">
                 <Image
                   src="/assets/cissa.png"
                   alt="CISSA Logo"
@@ -91,10 +91,10 @@ export default function Navbar() {
                 />
               </div>
               <div className="flex flex-col min-w-0">
-                <span className="text-[1rem] sm:text-[1.12rem] font-bold tracking-tight text-white leading-none truncate">
+                <span className="text-[1rem] sm:text-[1.12rem] font-bold tracking-tight text-neutral-900 leading-none truncate">
                   CISSA CBT
                 </span>
-                <span className="hidden sm:inline-block text-[0.65rem] font-medium uppercase tracking-[0.16em] text-amber-200/70 mt-0.5">
+                <span className="hidden sm:inline-block text-[0.65rem] font-medium uppercase tracking-[0.16em] text-neutral-500 mt-0.5">
                   Unilorin • Practice &amp; Records
                 </span>
               </div>
@@ -117,15 +117,15 @@ export default function Navbar() {
                         href={link.href}
                         className={`group flex items-center rounded-full px-3.5 py-1.5 text-sm font-medium transition-all duration-200 ${
                           isActive
-                            ? "border border-amber-300/35 bg-gradient-to-r from-[#8c4c0b] via-[#a85d12] to-[#c47a1f] text-white font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28)]"
-                            : "text-white/75 hover:text-white hover:bg-gradient-to-r hover:from-white/12 hover:to-white/5"
+                            ? "border border-amber-200/40 bg-gradient-to-r from-[#8c4c0b] via-[#a85d12] to-[#c47a1f] text-white font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28)]"
+                            : "text-neutral-700 hover:text-neutral-950 hover:bg-gradient-to-r hover:from-white/80 hover:to-white/40"
                         }`}
                       >
                         <Icon
                           className={`mr-1.5 h-4 w-4 transition-transform ${
                             isActive
                               ? "text-white"
-                              : "text-amber-300/75 group-hover:text-amber-200 group-hover:scale-110"
+                              : "text-[#8c4c0b]/75 group-hover:text-[#8c4c0b] group-hover:scale-110"
                           }`}
                         />
                         <span>{link.label}</span>
@@ -138,9 +138,9 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setIsProfileOpen(true)}
-                className="ml-2 inline-flex items-center gap-2 rounded-full border border-white/75 bg-gradient-to-r from-[#8c4c0b]/70 via-[#a55c14]/70 to-[#c78628]/65 px-3.5 py-1.5 text-xs font-semibold text-white transition-all hover:border-white hover:from-[#8c4c0b] hover:via-[#a85d12] hover:to-[#cf8d2c] active:scale-95"
+                className="ml-2 inline-flex items-center gap-2 rounded-full border-[1.5px] border-white ring-1 ring-black/10 bg-gradient-to-r from-[#8c4c0b]/90 via-[#a55c14]/90 to-[#c78628]/90 px-3.5 py-1.5 text-xs font-semibold text-white transition-all hover:from-[#7c4209] hover:via-[#9a530f] hover:to-[#bc791e] active:scale-95"
               >
-                <UserCircle2 className="h-4 w-4 text-amber-200" />
+                <UserCircle2 className="h-4 w-4 text-white" />
                 <span className="max-w-[150px] truncate">
                   {profile.studentName ? `${profile.studentName} (${profile.department})` : "Set Student ID"}
                 </span>
@@ -151,16 +151,16 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setIsProfileOpen(true)}
-                className="inline-flex h-10 items-center gap-1.5 rounded-full border border-white/50 bg-gradient-to-r from-[#8c4c0b]/60 to-[#c78628]/50 px-3 text-xs font-semibold text-white transition-all hover:border-white active:scale-95"
+                className="inline-flex h-10 items-center gap-1.5 rounded-full border-[1.5px] border-white ring-1 ring-black/10 bg-gradient-to-r from-[#8c4c0b]/90 to-[#c78628]/85 px-3 text-xs font-semibold text-white transition-all active:scale-95"
               >
-                <UserCircle2 className="h-4 w-4 shrink-0 text-amber-200" />
+                <UserCircle2 className="h-4 w-4 shrink-0 text-white" />
                 <span className="max-w-[96px] truncate">
                   {profile.studentName ? profile.matricNo || profile.studentName : "Profile"}
                 </span>
               </button>
               <button
                 type="button"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-gradient-to-br from-white/15 to-white/5 text-white shadow-xs transition-all hover:border-white/35 hover:from-white/25 hover:to-white/10 active:scale-95"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/80 bg-gradient-to-br from-white/90 to-stone-200/75 text-neutral-900 shadow-xs ring-1 ring-black/5 transition-all hover:from-white hover:to-stone-100 active:scale-95"
                 aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
                 aria-expanded={isMobileMenuOpen}
                 onClick={() => setIsMobileMenuOpen((v) => !v)}
@@ -171,7 +171,7 @@ export default function Navbar() {
           </header>
 
           {isMobileMenuOpen ? (
-            <div className="mt-2 rounded-3xl border border-amber-400/20 bg-gradient-to-b from-[#170f08]/98 via-[#25170b]/98 to-[#110a04]/98 p-2.5 shadow-[0_20px_48px_rgba(10,6,2,0.5)] backdrop-blur-xl lg:hidden">
+            <div className="mt-2 rounded-3xl border border-stone-300/85 bg-gradient-to-b from-[#faf9f7]/98 via-[#f1eee8]/98 to-[#e7e2d9]/98 p-2.5 shadow-[0_20px_48px_rgba(24,20,16,0.18)] backdrop-blur-xl lg:hidden">
               <ul className="space-y-1.5">
                 {navLinks.map((link) => {
                   const Icon = link.icon;
@@ -189,11 +189,11 @@ export default function Navbar() {
                         onClick={() => setIsMobileMenuOpen(false)}
                         className={`flex min-h-11 items-center gap-3 rounded-2xl px-4 py-2.5 text-sm font-semibold transition-all ${
                           isActive
-                            ? "border border-amber-300/35 bg-gradient-to-r from-[#8c4c0b] via-[#a85d12] to-[#c78424] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22)]"
-                            : "border border-transparent bg-gradient-to-r from-white/[0.04] to-transparent text-white/85 hover:border-white/10 hover:from-white/10 hover:to-white/5 hover:text-white"
+                            ? "border border-amber-200/40 bg-gradient-to-r from-[#8c4c0b] via-[#a85d12] to-[#c78424] text-white shadow-[0_6px_16px_rgba(140,76,11,0.2),inset_0_1px_0_rgba(255,255,255,0.22)]"
+                            : "border border-stone-300/60 bg-gradient-to-r from-white/85 to-white/40 text-neutral-800 hover:border-[#8c4c0b]/30 hover:from-white hover:to-amber-50/50 hover:text-neutral-950"
                         }`}
                       >
-                        <Icon className={`h-4 w-4 shrink-0 ${isActive ? "text-white" : "text-amber-300"}`} />
+                        <Icon className={`h-4 w-4 shrink-0 ${isActive ? "text-white" : "text-[#8c4c0b]"}`} />
                         <span>{link.label}</span>
                       </Link>
                     </li>
