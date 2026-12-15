@@ -5,7 +5,6 @@ import {
 	Radio,
 	Wifi,
 	Shield,
-	GraduationCap,
 } from "lucide-react";
 
 type Department = {
@@ -87,10 +86,6 @@ export default function Departments() {
 				<div className="mx-auto max-w-7xl">
 					{/* Section Header */}
 					<div className="mb-12 sm:mb-16 text-center max-w-2xl mx-auto space-y-3">
-						<div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3.5 py-1 text-xs sm:text-sm font-semibold uppercase tracking-wider text-primary">
-							<GraduationCap className="h-3.5 w-3.5" />
-							Academic Fields
-						</div>
 						<h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-base-content leading-tight">
 							Our Departments
 						</h2>

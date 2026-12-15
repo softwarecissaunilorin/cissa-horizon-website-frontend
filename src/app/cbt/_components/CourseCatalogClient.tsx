@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, BookOpen, ClipboardList, Database, Flame, Search } from "lucide-react";
+import { ArrowRight, BookOpen, ClipboardList, Database, Search } from "lucide-react";
 
 import { normalizeSearch } from "@/lib/cbt/courses";
 import {
@@ -62,10 +62,6 @@ export default function CourseCatalogClient({ courses }: CourseCatalogClientProp
             className="pointer-events-none absolute -bottom-24 left-1/3 h-56 w-56 rounded-full bg-secondary/15 blur-3xl"
           />
           <div className="relative max-w-3xl space-y-3.5 sm:space-y-4">
-            <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1 text-xs font-semibold text-primary">
-              <Flame className="h-3.5 w-3.5 text-primary" />
-              CISSA Exam Prep &amp; Practice Portal
-            </span>
             <h1 className="text-2xl font-bold tracking-tight text-base-content sm:text-4xl md:text-5xl">
               Master your courses. Track every attempt.
             </h1>

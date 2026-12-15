@@ -1,6 +1,6 @@
 "use client";
 
-import { Ghost, Instagram, Linkedin, MessageCircle, Music2, Scale, Sparkles, Twitter } from "lucide-react";
+import { Ghost, Instagram, Linkedin, MessageCircle, Music2, Twitter } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 
@@ -130,10 +130,6 @@ export default function MeetTheTeam() {
 				<div className="mx-auto max-w-7xl">
 					{/* Section Header */}
 					<div className="mb-12 sm:mb-16 text-center max-w-2xl mx-auto space-y-3">
-						<div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3.5 py-1 text-xs sm:text-sm font-semibold uppercase tracking-wider text-primary">
-							<Sparkles className="h-3.5 w-3.5" />
-							Leadership Body
-						</div>
 						<h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-base-content leading-tight">
 							Meet Your Executives
 						</h2>
@@ -152,10 +148,6 @@ export default function MeetTheTeam() {
 					{/* Principal Officers Subsection */}
 					<div className="mt-16 sm:mt-24 pt-12 sm:pt-16 border-t border-base-300/80">
 						<div className="mb-10 sm:mb-14 text-center max-w-2xl mx-auto space-y-3">
-							<div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3.5 py-1 text-xs sm:text-sm font-semibold uppercase tracking-wider text-primary">
-								<Scale className="h-3.5 w-3.5" />
-								Students&apos; Representative Council
-							</div>
 							<h3 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-base-content leading-tight">
 								S.R.C Principal Officers
 							</h3>

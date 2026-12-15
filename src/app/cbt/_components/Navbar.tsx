@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, ClipboardList, Home, Menu, UserCircle2, X } from "lucide-react";
+import { Menu, UserCircle2, X } from "lucide-react";
 
 import { DEFAULT_PROFILE, loadStudentProfile } from "@/lib/cbt/student-profile";
 import type { StudentProfile } from "@/lib/cbt/types";
@@ -12,9 +12,9 @@ import type { StudentProfile } from "@/lib/cbt/types";
 import ProfileModal from "./ProfileModal";
 
 const navLinks = [
-  { label: "Courses", href: "/cbt", icon: BookOpen },
-  { label: "My Records", href: "/cbt/records", icon: ClipboardList },
-  { label: "CISSA Home", href: "/", icon: Home },
+  { label: "Courses", href: "/cbt" },
+  { label: "My Records", href: "/cbt/records" },
+  { label: "CISSA Home", href: "/" },
 ];
 
 export default function Navbar() {
@@ -70,10 +70,10 @@ export default function Navbar() {
           }`}
         >
           <header
-            className={`flex items-center justify-between gap-2 sm:gap-4 rounded-full border px-3 py-2 sm:px-5 sm:py-2.5 transition-all duration-300 ${
+            className={`flex items-center justify-between gap-2 sm:gap-4 rounded-full border px-3 py-2 sm:px-5 sm:py-2.5 transition-all duration-300 backdrop-blur-xl backdrop-saturate-150 ${
               isScrolled
-                ? "border-stone-300/85 bg-gradient-to-r from-[#faf9f7]/96 via-[#edeae4]/95 to-[#e3dfd7]/96 shadow-[0_12px_34px_rgba(24,20,16,0.14),inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-2xl"
-                : "border-white/70 bg-gradient-to-r from-[#faf9f7]/88 via-[#ece8e1]/86 to-[#e1dcd3]/88 shadow-[0_8px_28px_rgba(24,20,16,0.12),inset_0_1px_0_rgba(255,255,255,0.85)] backdrop-blur-xl"
+                ? "border-white/60 bg-gradient-to-r from-[#faf9f7]/55 via-[#edeae4]/52 to-[#e3dfd7]/55 shadow-[0_12px_34px_rgba(18,14,10,0.18),inset_0_1px_0_rgba(255,255,255,0.75)]"
+                : "border-white/50 bg-gradient-to-r from-[#faf9f7]/50 via-[#ece8e1]/48 to-[#e1dcd3]/50 shadow-[0_8px_28px_rgba(18,14,10,0.14),inset_0_1px_0_rgba(255,255,255,0.7)]"
             }`}
           >
             <Link
@@ -91,10 +91,10 @@ export default function Navbar() {
                 />
               </div>
               <div className="flex flex-col min-w-0">
-                <span className="text-[1rem] sm:text-[1.12rem] font-bold tracking-tight text-neutral-900 leading-none truncate">
+                <span className="text-[1rem] sm:text-[1.12rem] font-bold tracking-tight text-neutral-950 leading-none truncate">
                   CISSA CBT
                 </span>
-                <span className="hidden sm:inline-block text-[0.65rem] font-medium uppercase tracking-[0.16em] text-neutral-500 mt-0.5">
+                <span className="hidden sm:inline-block text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-neutral-700 mt-0.5">
                   Unilorin • Practice &amp; Records
                 </span>
               </div>
@@ -103,7 +103,6 @@ export default function Navbar() {
             <nav className="ml-auto hidden items-center gap-1.5 lg:flex" aria-label="Primary">
               <ul className="flex items-center gap-1.5">
                 {navLinks.map((link) => {
-                  const Icon = link.icon;
                   const isActive =
                     link.href === "/cbt"
                       ? pathname === "/cbt" || pathname.startsWith("/cbt/courses")
@@ -115,19 +114,12 @@ export default function Navbar() {
                     <li key={link.href}>
                       <Link
                         href={link.href}
-                        className={`group flex items-center rounded-full px-3.5 py-1.5 text-sm font-medium transition-all duration-200 ${
+                        className={`group flex items-center rounded-full px-4 py-1.5 text-sm font-medium transition-all duration-200 ${
                           isActive
                             ? "border border-amber-200/40 bg-gradient-to-r from-[#8c4c0b] via-[#a85d12] to-[#c47a1f] text-white font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28)]"
-                            : "text-neutral-700 hover:text-neutral-950 hover:bg-gradient-to-r hover:from-white/80 hover:to-white/40"
+                            : "text-neutral-900 hover:text-neutral-950 hover:bg-white/45"
                         }`}
                       >
-                        <Icon
-                          className={`mr-1.5 h-4 w-4 transition-transform ${
-                            isActive
-                              ? "text-white"
-                              : "text-[#8c4c0b]/75 group-hover:text-[#8c4c0b] group-hover:scale-110"
-                          }`}
-                        />
                         <span>{link.label}</span>
                       </Link>
                     </li>
@@ -160,7 +152,7 @@ export default function Navbar() {
               </button>
               <button
                 type="button"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/80 bg-gradient-to-br from-white/90 to-stone-200/75 text-neutral-900 shadow-xs ring-1 ring-black/5 transition-all hover:from-white hover:to-stone-100 active:scale-95"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/60 bg-white/45 text-neutral-900 shadow-xs backdrop-blur-md transition-all hover:bg-white/65 active:scale-95"
                 aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
                 aria-expanded={isMobileMenuOpen}
                 onClick={() => setIsMobileMenuOpen((v) => !v)}
@@ -171,10 +163,9 @@ export default function Navbar() {
           </header>
 
           {isMobileMenuOpen ? (
-            <div className="mt-2 rounded-3xl border border-stone-300/85 bg-gradient-to-b from-[#faf9f7]/98 via-[#f1eee8]/98 to-[#e7e2d9]/98 p-2.5 shadow-[0_20px_48px_rgba(24,20,16,0.18)] backdrop-blur-xl lg:hidden">
+            <div className="mt-2 rounded-3xl border border-white/60 bg-gradient-to-b from-[#faf9f7]/75 via-[#f1eee8]/72 to-[#e7e2d9]/75 p-2.5 shadow-[0_20px_48px_rgba(18,14,10,0.22)] backdrop-blur-2xl backdrop-saturate-150 lg:hidden">
               <ul className="space-y-1.5">
                 {navLinks.map((link) => {
-                  const Icon = link.icon;
                   const isActive =
                     link.href === "/cbt"
                       ? pathname === "/cbt" || pathname.startsWith("/cbt/courses")
@@ -190,10 +181,9 @@ export default function Navbar() {
                         className={`flex min-h-11 items-center gap-3 rounded-2xl px-4 py-2.5 text-sm font-semibold transition-all ${
                           isActive
                             ? "border border-amber-200/40 bg-gradient-to-r from-[#8c4c0b] via-[#a85d12] to-[#c78424] text-white shadow-[0_6px_16px_rgba(140,76,11,0.2),inset_0_1px_0_rgba(255,255,255,0.22)]"
-                            : "border border-stone-300/60 bg-gradient-to-r from-white/85 to-white/40 text-neutral-800 hover:border-[#8c4c0b]/30 hover:from-white hover:to-amber-50/50 hover:text-neutral-950"
+                            : "border border-white/50 bg-white/45 text-neutral-900 hover:border-[#8c4c0b]/30 hover:bg-white/75 hover:text-neutral-950"
                         }`}
                       >
-                        <Icon className={`h-4 w-4 shrink-0 ${isActive ? "text-white" : "text-[#8c4c0b]"}`} />
                         <span>{link.label}</span>
                       </Link>
                     </li>

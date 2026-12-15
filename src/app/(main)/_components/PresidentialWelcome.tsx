@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Quote } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export default function PresidentialWelcome() {
     return (
@@ -14,12 +14,7 @@ export default function PresidentialWelcome() {
                             aria-hidden="true"
                         />
 
-                        {/* Eyebrow badge */}
-                        <div className="mb-6 flex items-center justify-between">
-                            <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3.5 py-1 text-xs sm:text-sm font-semibold uppercase tracking-wider text-primary">
-                                <Quote className="h-3.5 w-3.5 fill-current" />
-                                <span>Presidential Address</span>
-                            </div>
+                        <div className="mb-4 flex items-center justify-end">
                             <span className="hidden sm:inline-block text-xs font-semibold tracking-wider text-base-content/50 uppercase">
                                 Horizon Administration
                             </span>

@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
-  Award,
   CheckCircle2,
   ClipboardList,
   Clock,
@@ -98,10 +97,6 @@ export default function AttemptResultClient({ result }: AttemptResultClientProps
         <section className="rounded-3xl border border-base-300/80 bg-gradient-to-br from-base-100 via-base-200/60 to-primary/10 p-5 sm:p-8 md:p-10 shadow-xs space-y-5 sm:space-y-6">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div className="space-y-2">
-              <span className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3.5 py-1 text-xs font-bold text-primary">
-                <Award className="h-3.5 w-3.5" />
-                {result.mode === "exam" ? "Timed Exam Recorded" : "Practice Session Complete"}
-              </span>
               <h1 className="text-2xl font-bold tracking-tight text-base-content sm:text-4xl">
                 {result.courseCode} — {result.courseTitle}
               </h1>

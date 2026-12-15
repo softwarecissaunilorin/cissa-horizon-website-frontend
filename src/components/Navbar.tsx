@@ -95,10 +95,10 @@ export default function Navbar() {
                 }`}
             >
                 <header
-                    className={`flex items-center justify-between gap-4 rounded-full border px-3.5 py-2 sm:px-5 sm:py-2.5 transition-all duration-300 ${
+                    className={`flex items-center justify-between gap-4 rounded-full border px-3.5 py-2 sm:px-5 sm:py-2.5 transition-all duration-300 backdrop-blur-xl backdrop-saturate-150 ${
                         isScrolled
-                            ? "border-stone-300/85 bg-gradient-to-r from-[#faf9f7]/96 via-[#edeae4]/95 to-[#e3dfd7]/96 shadow-[0_12px_34px_rgba(24,20,16,0.14),inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-2xl"
-                            : "border-white/70 bg-gradient-to-r from-[#faf9f7]/88 via-[#ece8e1]/86 to-[#e1dcd3]/88 shadow-[0_8px_28px_rgba(24,20,16,0.12),inset_0_1px_0_rgba(255,255,255,0.85)] backdrop-blur-xl"
+                            ? "border-white/60 bg-gradient-to-r from-[#faf9f7]/55 via-[#edeae4]/52 to-[#e3dfd7]/55 shadow-[0_12px_34px_rgba(18,14,10,0.18),inset_0_1px_0_rgba(255,255,255,0.75)]"
+                            : "border-white/50 bg-gradient-to-r from-[#faf9f7]/50 via-[#ece8e1]/48 to-[#e1dcd3]/50 shadow-[0_8px_28px_rgba(18,14,10,0.14),inset_0_1px_0_rgba(255,255,255,0.7)]"
                     }`}
                 >
                     <Link
@@ -116,10 +116,10 @@ export default function Navbar() {
                             />
                         </div>
                         <div className="flex flex-col">
-                            <span className="text-[1.05rem] font-bold tracking-tight text-neutral-900 sm:text-[1.12rem] leading-none">
+                            <span className="text-[1.05rem] font-bold tracking-tight text-neutral-950 sm:text-[1.12rem] leading-none">
                                 CISSA
                             </span>
-                            <span className="hidden sm:inline-block text-[0.65rem] font-medium uppercase tracking-[0.16em] text-neutral-500 mt-0.5">
+                            <span className="hidden sm:inline-block text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-neutral-700 mt-0.5">
                                 Unilorin
                             </span>
                         </div>
@@ -129,7 +129,6 @@ export default function Navbar() {
                     <nav className="ml-auto hidden items-center lg:flex" aria-label="Primary">
                         <ul className="flex items-center gap-1.5">
                             {navLinks.map((link) => {
-                                const Icon = link.icon;
                                 const isCbt = link.href === "/cbt";
                                 const isActive =
                                     hasMounted &&
@@ -144,25 +143,16 @@ export default function Navbar() {
                                     <li key={link.href}>
                                         <Link
                                             href={link.href}
-                                            className={`group relative flex items-center rounded-full px-3.5 py-1.5 text-sm font-medium transition-all duration-200 ${
+                                            className={`group relative flex items-center rounded-full px-4 py-1.5 text-sm font-medium transition-all duration-200 ${
                                                 isActive
                                                     ? `bg-gradient-to-r from-[#8c4c0b] via-[#a85d12] to-[#c47a1f] text-white font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] ${
                                                           isCbt ? "border-[1.5px] border-white ring-1 ring-black/10" : "border border-amber-200/40"
                                                       }`
                                                     : isCbt
                                                         ? "border-[1.5px] border-white ring-1 ring-black/10 bg-gradient-to-r from-[#8c4c0b]/90 via-[#a55c14]/90 to-[#c78628]/90 text-white font-semibold hover:from-[#7c4209] hover:via-[#9a530f] hover:to-[#bc791e]"
-                                                        : "text-neutral-700 hover:text-neutral-950 hover:bg-gradient-to-r hover:from-white/80 hover:to-white/40"
+                                                        : "text-neutral-900 hover:text-neutral-950 hover:bg-white/45"
                                             }`}
                                         >
-                                            {Icon && (
-                                                <Icon
-                                                    className={`mr-1.5 h-4 w-4 transition-transform ${
-                                                        isActive || isCbt
-                                                            ? "text-white group-hover:scale-110"
-                                                            : "text-[#8c4c0b]/75 group-hover:text-[#8c4c0b] group-hover:scale-110"
-                                                    }`}
-                                                />
-                                            )}
                                             <span>{link.label}</span>
                                         </Link>
                                     </li>
@@ -174,7 +164,7 @@ export default function Navbar() {
                     {/* Mobile Menu Trigger Button */}
                     <button
                         type="button"
-                        className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/80 bg-gradient-to-br from-white/90 to-stone-200/75 text-neutral-900 shadow-xs ring-1 ring-black/5 transition-all duration-200 hover:from-white hover:to-stone-100 active:scale-95 lg:hidden"
+                        className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/60 bg-white/45 text-neutral-900 shadow-xs backdrop-blur-md transition-all duration-200 hover:bg-white/65 active:scale-95 lg:hidden"
                         aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
                         aria-expanded={isMobileMenuOpen}
                         aria-controls="mobile-navigation-overlay"
@@ -206,7 +196,7 @@ export default function Navbar() {
 
                     {/* Sheet Drawer */}
                     <div
-                        className={`absolute inset-x-0 top-0 max-h-[92vh] flex flex-col overflow-y-auto rounded-b-3xl border-b border-stone-300/80 bg-gradient-to-b from-[#faf9f7] via-[#f1eee8] to-[#e7e2d9] text-neutral-900 shadow-[0_24px_64px_rgba(24,20,16,0.22)] transition-transform duration-300 ease-out ${
+                        className={`absolute inset-x-0 top-0 max-h-[92vh] flex flex-col overflow-y-auto rounded-b-3xl border-b border-white/60 bg-gradient-to-b from-[#faf9f7]/80 via-[#f1eee8]/78 to-[#e7e2d9]/82 text-neutral-900 shadow-[0_24px_64px_rgba(18,14,10,0.24)] backdrop-blur-2xl backdrop-saturate-150 transition-transform duration-300 ease-out ${
                             isMobileMenuOpen ? "translate-y-0" : "-translate-y-full"
                         }`}
                         style={{

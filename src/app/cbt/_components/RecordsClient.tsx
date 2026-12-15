@@ -6,7 +6,6 @@ import {
   ArrowRight,
   BookOpen,
   CheckCircle2,
-  ClipboardList,
   Clock,
   PlayCircle,
   Search,
@@ -101,10 +100,6 @@ export default function RecordsClient() {
         {/* Header & Lookup */}
         <section className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="space-y-2">
-            <span className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3.5 py-1 text-xs font-semibold text-primary">
-              <ClipboardList className="h-3.5 w-3.5" />
-              Saved Student Records
-            </span>
             <h1 className="text-2xl font-bold tracking-tight text-base-content sm:text-4xl md:text-5xl">
               My CBT Records
             </h1>

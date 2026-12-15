@@ -1,4 +1,4 @@
-import { Mail, MapPin, MessagesSquare, Sparkles } from "lucide-react";
+import { Mail, MapPin, MessagesSquare } from "lucide-react";
 import { socialLinks } from "@/components/Footer";
 
 export default function ContactInfo() {
@@ -7,10 +7,6 @@ export default function ContactInfo() {
 			<div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
 				{/* Section Header */}
 				<div className="mb-12 sm:mb-16 text-center max-w-2xl mx-auto space-y-3">
-					<div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3.5 py-1 text-xs sm:text-sm font-semibold uppercase tracking-wider text-primary">
-						<Sparkles className="h-3.5 w-3.5" />
-						Channels & Helpdesk
-					</div>
 					<h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-base-content leading-tight">
 						How to Reach Us
 					</h2>
